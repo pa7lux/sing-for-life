@@ -37,7 +37,11 @@ const {
 
 const fullTitle = title === site.name ? `«${site.name}»` : `${title} | ${site.name}`;
 const canonical = new URL(pagePath(Astro.url), Astro.site).href;
-const preview = await getImage({ src: share, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+// Messengers download the picture from the address where this build is published. Netlify names it in URL:
+// *.netlify.app until the domain is switched, singingfor.life after that.
+const publishedAt = process.env.URL ?? Astro.site;
+const pageUrl = new URL(pagePath(Astro.url), publishedAt).href;
+const preview = await getImage({ src: share, width: Math.min(1200, share.width), format: 'jpg' });
 ---
 
 <!doctype html>
@@ -54,8 +58,11 @@ const preview = await getImage({ src: share, width: 1200, height: 630, fit: 'cov
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={shareDescription} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={new URL(preview.src, publishedAt).href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={preview.attributes.width} />
+    <meta property="og:image:height" content={preview.attributes.height} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f3efff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
