@@ -74,7 +74,7 @@ const menu = defineCollection({
 });
 
 /** A point on the map leads either to one story or to a list of stories. */
-const point = z.object({ label: z.string(), track: reference('tracks'), at: placement });
+const point = z.strictObject({ label: z.string(), track: reference('tracks'), at: placement });
 const pin = z.union([
   point.extend({ story: reference('stories') }),
   point.extend({ list: z.object({ at: placement, stories: z.array(storyLink) }) }),

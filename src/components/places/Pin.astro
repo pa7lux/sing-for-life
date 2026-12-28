@@ -44,7 +44,7 @@ const list = 'list' in Astro.props && Astro.props.list;
     color: var(--lilac);
     font: calc(12 * var(--u)) / 1.2 var(--sans);
   }
-  .pin :global(a),
+  .pin a,
   .pin span {
     max-width: calc(108 * var(--u));
     padding-block: 6px;
@@ -68,7 +68,7 @@ const list = 'list' in Astro.props && Astro.props.list;
     font-size: calc(12 * var(--u));
     line-height: calc(23 * var(--u));
   }
-  .list :global(a) {
+  .list a {
     display: block;
   }
   @media (min-width: 769px) {
@@ -80,8 +80,7 @@ const list = 'list' in Astro.props && Astro.props.list;
     }
   }
   @media (hover: hover) {
-    .pin :global(a:hover),
-    .list :global(a:hover),
+    a:hover,
     summary:hover {
       text-decoration: underline;
       text-underline-offset: 0.2em;

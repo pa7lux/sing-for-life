@@ -27,7 +27,7 @@ const arrow = 'M20 5 10 15l10 10';
           const Frame = large ? 'button' : 'div';
           return (
             <li>
-              <Frame class="frame" type={large ? 'button' : undefined} data-zoom={large}>
+              <Frame class="frame" type={large ? 'button' : undefined} aria-label={large ? `Увеличить: ${alt}` : undefined} data-zoom={large}>
                 <Image
                   src={photo}
                   alt={alt}

@@ -1,10 +1,15 @@
 ---
+import { getEntry } from 'astro:content';
+
 /** A word with an explanation. The texts are in the front matter of the story, in "notes". */
 interface Props {
   id: string;
 }
 
-const target = `note-${Astro.props.id}`;
+const { id } = Astro.props;
+const story = await getEntry('stories', Astro.params.story!);
+if (!story?.data.notes[id]) throw new Error(`Нет пояснения «${id}» в истории ${story?.id}`);
+const target = `note-${id}`;
 ---
 
 <a class="note-link" role="button" href={`#${target}`} data-tooltip={target} data-hover aria-describedby={target} aria-expanded="false"><slot /></a>

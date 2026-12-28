@@ -1,19 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { storyPath } from '../../lib/collections';
 
-interface Props {
-  href: string;
-  label: string;
-  image: ImageMetadata;
-  focus: string;
-  brightness: number;
-}
+type Props = CollectionEntry<'stories'>['data']['next'];
 
-const { href, label, image, focus, brightness } = Astro.props;
+const { story, label, image, focus, brightness } = Astro.props;
 ---
 
-<a class="next" href={href}>
+<a class="next" href={await storyPath(story)}>
   <Image
     src={image}
     alt=""

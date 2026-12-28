@@ -22,7 +22,7 @@ function close() {
 function open(trigger: HTMLElement) {
   if (opened === trigger) return;
   close();
-  tooltipOf(trigger)?.showPopover();
+  tooltipOf(trigger)?.showPopover({ source: trigger });
   trigger.setAttribute('aria-expanded', 'true');
   opened = trigger;
 }

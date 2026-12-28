@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import share from '../assets/share/songs.jpg';
 import background from '../assets/songs/songs-back.jpg';
 import PlayButton from '../components/PlayButton.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -15,7 +16,7 @@ const lyrics = songs.map(({ id, data }) => ({
 }));
 ---
 
-<Base title="Песни" description="Музыка, которую мы собрали" share={background} logoColor="var(--lilac)">
+<Base title="Песни" description="Музыка, которую мы собрали" share={share} logoColor="var(--lilac)">
   <Image
     class="background"
     src={background}
@@ -95,14 +96,14 @@ const lyrics = songs.map(({ id, data }) => ({
   li > :global(.play) {
     grid-row: span 2;
   }
-  ol :global(.title) {
+  .title {
     margin-top: calc(6 * var(--u));
     font-size: calc(16 * var(--u));
     line-height: 1;
     text-transform: uppercase;
     white-space: pre-line;
   }
-  ol :global(.origin) {
+  .origin {
     grid-column: 2 / -1;
     margin-top: calc(8 * var(--u));
     font: calc(10 * var(--u)) / 1 var(--sans);
@@ -144,12 +145,12 @@ const lyrics = songs.map(({ id, data }) => ({
     li > :global(.play) {
       grid-row: auto;
     }
-    ol :global(.title) {
+    .title {
       margin: 0;
       padding-right: calc(10 * var(--u));
       font-size: calc(12 * var(--u));
     }
-    ol :global(.origin) {
+    .origin {
       grid-column: auto;
       margin: 0;
       padding-right: calc(10 * var(--u));

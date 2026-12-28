@@ -16,7 +16,8 @@ if (buttons.length > 0) {
   };
 
   const play = (button: HTMLButtonElement) => {
-    if (current !== button) {
+    // after a network failure the file has to be requested again
+    if (current !== button || audio.error) {
       if (current) setState(current, false);
       current = button;
       audio.src = button.dataset.track!;
@@ -26,6 +27,7 @@ if (buttons.length > 0) {
 
   audio.addEventListener('play', () => current && setState(current, true));
   audio.addEventListener('pause', () => current && setState(current, false));
+  audio.addEventListener('error', () => current && setState(current, false));
   audio.addEventListener('ended', () => {
     if (!current || 'stop' in current.dataset) return;
     const next = buttons[buttons.indexOf(current) + 1];

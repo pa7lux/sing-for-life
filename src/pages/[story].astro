@@ -19,7 +19,6 @@ import Song from '../components/story/Song.astro';
 import Talk from '../components/story/Talk.astro';
 import TextLink from '../components/story/TextLink.astro';
 import Base from '../layouts/Base.astro';
-import { storyPath } from '../lib/collections';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
@@ -61,13 +60,7 @@ const notes = Object.entries(story.notes).map(([id, text]) => ({ id: `note-${id}
     <Credits {...story.credits} />
     {story.epilogue && <FilmStrip images={story.epilogue} />}
   </article>
-  <NextStory
-    href={await storyPath(story.next.story)}
-    label={story.next.label}
-    image={story.next.image}
-    focus={story.next.focus}
-    brightness={story.next.brightness}
-  />
+  <NextStory {...story.next} />
   <DuotoneFilter />
   <Lightbox />
   <Tooltips items={notes} fontSize={story.largeNotes ? 30 : 15} />
