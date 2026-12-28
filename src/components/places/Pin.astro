@@ -1,0 +1,86 @@
+---
+/** A point on the map: a play button and a link to the story, or to several stories. */
+import type { CollectionEntry } from 'astro:content';
+import Placed from '../Placed.astro';
+import PlayButton from '../PlayButton.astro';
+
+type Props = CollectionEntry<'places'>['data']['pins'][number];
+
+const { label, story, stories, listAt, track, at } = Astro.props;
+---
+
+<Placed at={at} class="pin">
+  <PlayButton track={track.id} label={label} variant="solid" />
+  {story && <a href={`/${story.id}`}>{label}</a>}
+</Placed>
+
+{
+  stories && listAt && (
+    <details name="pin-stories">
+      <Placed as="summary" at={at} class="pin">
+        <span>{label}</span>
+      </Placed>
+      <Placed as="ul" at={listAt} class="list">
+        {stories.map((item) => (
+          <li>
+            <a href={`/${item.story.id}`}>{item.label}</a>
+          </li>
+        ))}
+      </Placed>
+    </details>
+  )
+}
+
+<style>
+  .pin {
+    z-index: 3;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    height: 44px;
+    color: var(--lilac);
+    font: calc(12 * var(--u)) / 1.2 var(--sans);
+  }
+  .pin a,
+  .pin span {
+    max-width: calc(108 * var(--u));
+    padding-block: 6px;
+  }
+  /* the summary shares the place of the play button, so it starts right after it */
+  summary.pin {
+    width: auto;
+    margin-left: 51px;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary.pin::-webkit-details-marker {
+    display: none;
+  }
+  .list {
+    z-index: 4;
+    padding: calc(6 * var(--u)) calc(10 * var(--u));
+    border-radius: 10px;
+    background: var(--lilac);
+    color: #000;
+    font-size: calc(12 * var(--u));
+    line-height: calc(23 * var(--u));
+  }
+  .list a {
+    display: block;
+  }
+  @media (min-width: 769px) {
+    .pin {
+      height: 40px;
+    }
+    summary.pin {
+      margin-left: 47px;
+    }
+  }
+  @media (hover: hover) {
+    a:hover,
+    summary:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+</style>

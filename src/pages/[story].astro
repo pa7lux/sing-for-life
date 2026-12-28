@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import DuotoneFilter from '../components/DuotoneFilter.astro';
+import Tooltips from '../components/Tooltips.astro';
+import Caption from '../components/story/Caption.astro';
+import Credits from '../components/story/Credits.astro';
+import FilmStrip from '../components/story/FilmStrip.astro';
+import Gallery from '../components/story/Gallery.astro';
+import Hero from '../components/story/Hero.astro';
+import Lead from '../components/story/Lead.astro';
+import Narration from '../components/story/Narration.astro';
+import NextStory from '../components/story/NextStory.astro';
+import Note from '../components/story/Note.astro';
+import Photo from '../components/story/Photo.astro';
+import Portrait from '../components/story/Portrait.astro';
+import PullQuote from '../components/story/PullQuote.astro';
+import Song from '../components/story/Song.astro';
+import Talk from '../components/story/Talk.astro';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map((entry) => ({ params: { story: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const story = entry.data;
+const { Content } = await render(entry);
+
+/** Everything a story file can use without importing it. */
+const components = {
+  Caption,
+  Gallery,
+  Lead,
+  Narration,
+  Note,
+  Photo,
+  Portrait,
+  PullQuote,
+  Song,
+  Talk,
+};
+
+const notes = Object.entries(story.notes).map(([id, text]) => ({ id: `note-${id}`, text }));
+---
+
+<Base
+  title={story.title}
+  description={story.description}
+  share={story.share ?? story.hero}
+  logoColor={story.interlude ? '#f3effd' : 'var(--bird)'}
+  type="article"
+>
+  <article>
+    <Hero story={story} />
+    <Content components={components} />
+    <Credits {...story.credits} />
+    {story.epilogue && <FilmStrip images={story.epilogue} />}
+  </article>
+  <NextStory
+    href={`/${story.next.story.id}`}
+    label={story.next.label}
+    image={story.next.image}
+    focus={story.next.focus}
+    brightness={story.next.brightness}
+  />
+  <DuotoneFilter />
+  <Tooltips items={notes} size={story.largeNotes ? 30 : 15} />
+</Base>

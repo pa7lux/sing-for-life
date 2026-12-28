@@ -1,0 +1,65 @@
+---
+/** Photos in one row. It slides sideways while the page is scrolled; on phones it is swiped. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { images } = Astro.props;
+---
+
+<section class="strip" aria-label="Фотографии">
+  <ul data-scroll="pan">
+    {
+      images.map(({ src, alt }) => (
+        <li class={src.width < src.height ? 'tall' : undefined}>
+          <Image src={src} alt={alt} height={900} widths={[400, 700, 1000]} sizes="(min-width: 640px) 40vw, 65vw" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .strip {
+    margin-top: calc(30 * var(--u));
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--lilac);
+  }
+  ul {
+    display: flex;
+    align-items: center;
+    gap: calc(60 * var(--u));
+    width: max-content;
+    height: calc(300 * var(--u));
+    padding-inline: calc(30 * var(--u));
+  }
+  img {
+    width: auto;
+    height: calc(150 * var(--u));
+  }
+  .tall img {
+    height: calc(205 * var(--u));
+  }
+  @media (min-width: 480px) {
+    ul {
+      gap: calc(100 * var(--u));
+      height: calc(600 * var(--u));
+      padding-inline: calc(100 * var(--u));
+    }
+    img {
+      height: calc(300 * var(--u));
+    }
+    .tall img {
+      height: calc(450 * var(--u));
+    }
+  }
+  @media (min-width: 980px) and (prefers-reduced-motion: no-preference) {
+    .strip {
+      overflow: hidden;
+    }
+  }
+</style>

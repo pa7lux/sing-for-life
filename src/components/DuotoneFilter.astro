@@ -1,0 +1,16 @@
+---
+/** SVG filter behind DuotoneImage: shadows #A396C7, lights #F3EFFF. Needed once per page. */
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix
+      values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"
+    ></feColorMatrix>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.6392 0.9529"></feFuncR>
+      <feFuncG type="table" tableValues="0.5882 0.9373"></feFuncG>
+      <feFuncB type="table" tableValues="0.7804 1"></feFuncB>
+    </feComponentTransfer>
+  </filter>
+</svg>

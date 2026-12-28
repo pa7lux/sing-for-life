@@ -1,0 +1,221 @@
+---
+/** "Поддержать проект": the floating button and the window with ways to send money. */
+const links = {
+  paypal: 'https://paypal.me/sashavinogradova',
+  revolut: 'https://revolut.me/rusinalekukh',
+  tbank: 'https://www.tinkoff.ru/rm/r_vGLmshYbba.UFyBTiJRkF/12PLc40255',
+};
+
+const card = '2200700160073929';
+const requisites = [
+  ['Получатель', 'Лекух Русина Дмитриевна'],
+  ['Счёт получателя платежа', '40817810200003196725'],
+  [
+    'Назначение платежа',
+    'Перевод средств по договору № 5037803417 Лекух Русина Дмитриевна НДС не облагается',
+  ],
+  ['БИК', '044525974'],
+  ['Банк получатель', 'АО "ТБанк"'],
+  ['Корр. счёт', '30101810145250000974'],
+];
+---
+
+<div class="support" data-reveal style="--reveal-time: 1s; --reveal-delay: 2s">
+  <button type="button" data-donate-open>ПОДДЕРЖАТЬ ПРОЕКТ</button>
+</div>
+
+<dialog id="donate" aria-labelledby="donate-title">
+  <div class="window">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+
+    <div class="step" data-step="intro">
+      <h2 id="donate-title">На что пойдут средства:</h2>
+      <p>
+        Россия — большая, нам удалось запечатлеть только небольшую её часть. Мы собираемся продолжать экспедиции, и
+        будем рады финансовой поддержке.
+      </p>
+    </div>
+
+    <div class="step rubles" data-step="rubles" hidden>
+      <div class="bank">
+        <a class="option yellow" href={links.tbank} target="_blank" rel="noopener">Т-БАНК</a>
+        <p class="card">
+          карта
+          <button type="button" data-copy={card}>{card}</button>
+          Rusina Lekukh
+        </p>
+      </div>
+      <dl>
+        {
+          requisites.map(([name, value]) => (
+            <>
+              <dt>{name}</dt>
+              <dd>
+                <button type="button" data-copy={value}>
+                  {value}
+                </button>
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="options">
+      <button type="button" class="option" data-donate-rubles aria-expanded="false">ПЕРЕВОД В РУБЛЯХ</button>
+      <a class="option" href={links.revolut} target="_blank" rel="noopener">REVOLUT</a>
+      <a class="option" href={links.paypal} target="_blank" rel="noopener">PAY PAL</a>
+    </div>
+    <p class="visually-hidden" role="status" data-copy-status></p>
+  </div>
+</dialog>
+
+<style>
+  .support {
+    position: fixed;
+    z-index: 60;
+    bottom: calc(24 * var(--u));
+    left: calc(50% - 70 * var(--u));
+  }
+  .support button {
+    width: calc(141 * var(--u));
+    height: calc(41 * var(--u));
+    border-radius: 100px;
+    background: var(--forest);
+    color: #fff;
+    font-size: calc(10 * var(--u));
+  }
+
+  dialog {
+    width: min(709px, 100vw - 20px);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 25px;
+    background: var(--forest);
+    color: var(--lilac);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  .window {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 385px;
+    padding: 50px 20px 20px;
+  }
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font: 28px/1 var(--sans);
+  }
+  .step {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  h2 {
+    margin-bottom: 24px;
+    font: 24px/1.2 var(--sans);
+  }
+  .options,
+  .bank {
+    display: grid;
+    gap: 6px;
+  }
+  .option {
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 30px;
+    background: var(--lilac);
+    color: var(--forest);
+    font-size: 15px;
+    transition: opacity 0.2s;
+  }
+  .option:hover {
+    opacity: 0.85;
+  }
+  .option.yellow {
+    background: #ffe600;
+    color: #000;
+  }
+  .rubles,
+  .rubles dt {
+    color: #a5aea6;
+  }
+  .card {
+    margin-block: 14px 24px;
+    font: 18px/1.2 var(--sans);
+  }
+  [data-copy] {
+    display: block;
+    color: var(--lilac);
+    text-align: left;
+    cursor: copy;
+    transition: opacity 0.3s;
+  }
+  [data-copied] {
+    opacity: 0.5;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: minmax(90px, 2fr) 3fr;
+    gap: 6px 16px;
+    margin: 0;
+    font: 12px/1.35 var(--sans);
+  }
+  dd {
+    margin: 0;
+  }
+
+  @media (min-width: 480px) {
+    .support {
+      bottom: calc(15 * var(--u));
+      left: calc(10 * var(--u));
+    }
+    .support button {
+      height: calc(43 * var(--u));
+    }
+    .options {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .option {
+      height: 55px;
+      font-size: clamp(11px, 2.3vw, 15px);
+    }
+    .bank {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      margin: 0;
+    }
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+    h2 {
+      font-size: 36px;
+    }
+  }
+  @media (min-width: 640px) {
+    .support button {
+      width: calc(180 * var(--u));
+    }
+  }
+  @media (min-width: 740px) {
+    .window {
+      padding: 50px 52px 46px;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/donate';
+</script>

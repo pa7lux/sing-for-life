@@ -1,0 +1,24 @@
+---
+import Block from './Block.astro';
+
+interface Props {
+  small?: boolean;
+}
+
+const { small = false } = Astro.props;
+---
+
+<Block as="blockquote" kind="quote" class:list={['pull-quote', { small }]}><slot /></Block>
+
+<style>
+  .pull-quote {
+    font-size: calc(24 * var(--u));
+    line-height: 1;
+    text-align: center;
+  }
+  @media (min-width: 480px) {
+    .pull-quote:not(.small) {
+      font-size: calc(30 * var(--u));
+    }
+  }
+</style>

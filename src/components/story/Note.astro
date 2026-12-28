@@ -1,0 +1,16 @@
+---
+/** A word with an explanation. The texts are in the front matter of the story, in "notes". */
+interface Props {
+  id: string;
+}
+---
+
+<a class="note-link" role="button" href={`#note-${Astro.props.id}`} data-tooltip={`note-${Astro.props.id}`} aria-expanded="false"><slot /></a>
+
+<style>
+  .note-link {
+    border-bottom: 1px solid;
+    color: var(--bronze);
+    cursor: help;
+  }
+</style>

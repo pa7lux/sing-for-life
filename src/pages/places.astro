@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import share from '../assets/places/dsc04611-small.jpg';
+import Pin from '../components/places/Pin.astro';
+import Placed from '../components/Placed.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Base from '../layouts/Base.astro';
+import { getOrdered } from '../lib/collections';
+
+const places = await getOrdered('places');
+const pinCount = places.reduce((sum, { data }) => sum + data.pins.length, 0);
+---
+
+<Base title="Места" description="Где нам удалось побывать" share={share} logoColor="var(--forest)">
+  <div class="intro">
+    <SectionHeader title="Места" count={pinCount}>
+      <p>
+        Наши экспедиции – это попытка собрать лоскутное представление о людях, хранящих, восстанавливающих и заново
+        создающих песенные традиции разных земель и народов, входящих сегодня в состав России. Из этих встреч
+        постепенно складывается карта культурной памяти, которую наши героини продолжают переосмыслять.
+      </p>
+    </SectionHeader>
+  </div>
+
+  {
+    places.map(({ data: place }) => (
+      <section
+        style={Object.entries(place.height)
+          .map(([width, height]) => `--h${width}:${height}`)
+          .join(';')}
+      >
+        <Image class="photo" src={place.photo} alt="" widths={[640, 1280, 1920, 2560]} sizes="max(100vw, 90vh)" />
+        <Placed at={place.mapAt} class="map" data-reveal>
+          <img src={place.map.src} width={place.map.width} height={place.map.height} alt="" loading="lazy" />
+        </Placed>
+        <h2>{place.name}</h2>
+        <p class="expedition">{place.expedition}</p>
+        <p class="season">{place.season}</p>
+        {place.pins.map((pin) => (
+          <Pin {...pin} />
+        ))}
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .intro {
+    background: var(--mint);
+    color: var(--forest);
+  }
+  section {
+    position: relative;
+    height: calc(var(--h320) * var(--u));
+    overflow: hidden;
+    color: var(--lilac);
+  }
+  .photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  section::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: rgb(0 0 0 / 0.15);
+  }
+  .map,
+  h2,
+  .expedition,
+  .season {
+    z-index: 2;
+  }
+  .map {
+    pointer-events: none;
+    --reveal-time: 0.5s;
+  }
+  .map img {
+    width: 100%;
+    height: auto;
+  }
+  h2,
+  .expedition,
+  .season {
+    position: absolute;
+    font-family: var(--sans);
+  }
+  h2 {
+    bottom: calc(50 * var(--u));
+    left: calc(10 * var(--u));
+    font-size: calc(40 * var(--u));
+    line-height: 1;
+    white-space: pre-line;
+  }
+  .expedition {
+    top: calc(10 * var(--u));
+    right: calc(10 * var(--u));
+    font-size: calc(10 * var(--u));
+    line-height: 1;
+  }
+  .season {
+    right: 0;
+    bottom: calc(28 * var(--u));
+    left: 0;
+    padding-left: 20px;
+    font-family: var(--serif);
+    font-size: calc(10 * var(--u));
+    line-height: 1;
+    letter-spacing: 20px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  @media (min-width: 480px) {
+    section {
+      height: calc(var(--h480) * var(--u));
+    }
+    h2 {
+      bottom: calc(18 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .season {
+      bottom: calc(18 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    section {
+      height: calc(var(--h640) * var(--u));
+    }
+    h2 {
+      font-size: calc(30 * var(--u));
+    }
+    .expedition {
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    section {
+      height: calc(var(--h960) * var(--u));
+    }
+    h2 {
+      font-size: calc(40 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    section {
+      height: calc(var(--h1200) * var(--u));
+    }
+  }
+</style>

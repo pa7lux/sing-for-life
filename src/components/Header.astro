@@ -1,0 +1,196 @@
+---
+import { regions, sections } from '../lib/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '');
+---
+
+<header>
+  <nav class="pill" aria-label="Разделы" data-reveal style="--reveal-time: 1s">
+    {
+      sections.map(({ href, label }) => (
+        <a href={href} aria-current={current === href ? 'page' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <nav class="panel" id="places-menu" aria-label="Все места" hidden>
+    <ul>
+      {
+        regions.map(({ name, stories }) => (
+          <li>
+            <p class="region">
+              {name.map((line, index) => (
+                <>
+                  {index > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </p>
+            <ul class="stories">
+              {stories.map(({ href, label }) => (
+                <li>
+                  <a href={href} aria-current={current === href ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-label="Все места">
+    <span aria-hidden="true">···</span>
+  </button>
+</header>
+
+<style>
+  .pill {
+    position: fixed;
+    z-index: 40;
+    top: calc(13 * var(--u));
+    left: calc(50% - 88 * var(--u));
+    display: flex;
+    justify-content: center;
+    gap: calc(12 * var(--u));
+    align-items: center;
+    width: calc(176 * var(--u));
+    height: calc(30 * var(--u));
+    border-radius: 100px;
+    background: var(--lilac);
+    color: #000;
+    font-size: calc(12 * var(--u));
+    line-height: 1;
+  }
+  /* on phones the sections appear together with the open menu */
+  @media (max-width: 479.98px) {
+    .pill {
+      z-index: 60;
+    }
+    header:has([aria-expanded='false']) .pill {
+      display: none;
+    }
+  }
+  .pill a {
+    padding-block: calc(9 * var(--u));
+  }
+  .toggle {
+    position: fixed;
+    z-index: 60;
+    top: calc(13 * var(--u));
+    right: calc(10 * var(--u));
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+    border-radius: 50%;
+    background: var(--lilac);
+    box-shadow: 0 0 calc(20 * var(--u)) rgb(0 0 0 / 0.1);
+    color: var(--bronze);
+    font: calc(20 * var(--u)) / 1.5 var(--sans);
+    letter-spacing: 1px;
+  }
+
+  .panel {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    overflow-y: auto;
+    padding: calc(79 * var(--u)) calc(12 * var(--u)) calc(20 * var(--u));
+    background: var(--forest);
+    opacity: 1;
+    transition:
+      opacity 0.3s linear,
+      display 0.3s allow-discrete;
+  }
+  .panel[hidden] {
+    display: none;
+    opacity: 0;
+  }
+  @starting-style {
+    .panel:not([hidden]) {
+      opacity: 0;
+    }
+  }
+  .panel > ul > li {
+    display: grid;
+    grid-template-columns: calc(153 * var(--u)) 1fr;
+    margin-bottom: calc(13 * var(--u));
+  }
+  .region {
+    color: #838383;
+    font: calc(12 * var(--u)) / 1 var(--sans);
+  }
+  .stories {
+    color: var(--lilac);
+    font-size: calc(16 * var(--u));
+    line-height: calc(19 * var(--u));
+  }
+
+  @media (min-width: 480px) {
+    .pill {
+      left: calc(50% - 101 * var(--u));
+      width: calc(202 * var(--u));
+      gap: calc(18 * var(--u));
+      box-shadow: 0 0 calc(20 * var(--u)) rgb(0 0 0 / 0.1);
+    }
+    .panel {
+      width: calc(192 * var(--u));
+      padding: calc(18 * var(--u)) calc(22 * var(--u));
+      /* the page under the open menu stays clickable on desktop */
+      pointer-events: none;
+    }
+    .panel a {
+      pointer-events: auto;
+    }
+    .panel > ul > li {
+      display: block;
+      margin-bottom: calc(15 * var(--u));
+    }
+    .region {
+      font-size: calc(10 * var(--u));
+    }
+    .stories {
+      font-size: calc(12 * var(--u));
+      line-height: calc(14 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    .toggle {
+      right: calc(8 * var(--u));
+    }
+    .pill {
+      top: calc(17 * var(--u));
+    }
+  }
+  @media (hover: hover) {
+    .stories a:hover,
+    .pill a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('header .toggle')!;
+  const panel = document.querySelector<HTMLElement>('#places-menu')!;
+
+  function setOpen(open: boolean) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', () => setOpen(panel.hidden !== false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

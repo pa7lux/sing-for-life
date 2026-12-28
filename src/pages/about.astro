@@ -1,0 +1,31 @@
+---
+import share from '../assets/about/dsc04638.jpg';
+import Collage from '../components/about/Collage.astro';
+import Donate from '../components/about/Donate.astro';
+import Press from '../components/about/Press.astro';
+import Team from '../components/about/Team.astro';
+import ThemeButton from '../components/ThemeButton.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="О проекте"
+  description="О ком и от кого «Песни её стороны»?"
+  share={share}
+  logoColor="var(--forest)"
+>
+  <ThemeButton variant="bare" />
+  <div class="page">
+    <Collage />
+    <Team />
+  </div>
+  <Press />
+  <Donate />
+</Base>
+
+<style>
+  .page {
+    background: var(--lilac);
+    color: var(--forest);
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  story: CollectionEntry<'stories'>['data'];
+}
+
+const { hero, heroFocus, heroFocusMobile, heading, region, season, coordinates, title } = Astro.props.story;
+---
+
+<header class="hero" style={`--focus:${heroFocus};--focus-mobile:${heroFocusMobile ?? heroFocus}`}>
+  <div class="picture">
+    <Image
+      src={hero}
+      alt={`${title}. Главная фотография истории`}
+      widths={[640, 960, 1280, 1800]}
+      sizes="(min-width: 480px) 60vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      data-scroll="zoom"
+    />
+    {season && <p class="season">● {season}</p>}
+  </div>
+  <div class="panel">
+    <h1>
+      {
+        heading.map((line, index) => (
+          <>
+            {index > 0 && <br />}
+            {line}
+          </>
+        ))
+      }
+    </h1>
+    <p class="region">{region}</p>
+    <p class="coordinates">{coordinates}</p>
+  </div>
+</header>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: calc(550 * var(--u));
+  }
+  .picture {
+    position: relative;
+    overflow: hidden;
+  }
+  .picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus-mobile);
+  }
+  .season {
+    position: absolute;
+    bottom: calc(5 * var(--u));
+    left: calc(10 * var(--u));
+    color: #fff;
+    font: calc(10 * var(--u)) / 1.5 var(--sans);
+  }
+  .panel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--lilac);
+    font: calc(10 * var(--u)) / 1.5 var(--sans);
+  }
+  h1 {
+    font: calc(24 * var(--u)) / 1 var(--serif);
+    text-align: center;
+  }
+  .region,
+  .coordinates {
+    position: absolute;
+    bottom: calc(3 * var(--u));
+  }
+  .region {
+    left: calc(10 * var(--u));
+    color: var(--plum);
+  }
+  .coordinates {
+    right: calc(10 * var(--u));
+    font-family: var(--serif);
+  }
+  @media (min-width: 480px) {
+    .hero {
+      grid-template-rows: none;
+      grid-template-columns: calc(238 * var(--u)) 1fr;
+      height: calc(320 * var(--u));
+    }
+    .picture img {
+      object-position: var(--focus);
+    }
+    .season {
+      right: 0;
+      left: 0;
+      font-size: calc(8 * var(--u));
+      text-align: center;
+    }
+    h1 {
+      font-size: calc(40 * var(--u));
+    }
+    .region {
+      font-size: calc(8 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    .coordinates {
+      right: auto;
+    }
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      height: calc(330 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    .hero {
+      height: calc(650 * var(--u));
+    }
+  }
+</style>

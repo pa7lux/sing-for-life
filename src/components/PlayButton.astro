@@ -1,0 +1,83 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  track: string;
+  /** What will play, for screen readers. */
+  label: string;
+  variant?: 'outline' | 'solid' | 'bare';
+  size?: 'normal' | 'small';
+}
+
+const { track, label, variant = 'outline', size = 'normal' } = Astro.props;
+const entry = await getEntry('tracks', track);
+if (!entry) throw new Error(`Нет записи «${track}» в tracks.yaml`);
+---
+
+<button
+  type="button"
+  class:list={['play', variant, size]}
+  data-track={entry.data.src}
+  aria-pressed="false"
+  aria-label={`Слушать: ${label}`}
+>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <path class="icon-play" d="M35 25 75 50 35 75Z"></path>
+    <path class="icon-pause" d="M30 25h12v50H30ZM58 25h12v50H58Z"></path>
+  </svg>
+</button>
+
+<style>
+  .play {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    color: var(--forest);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .outline {
+    border-color: #000;
+  }
+  .solid {
+    background: var(--lilac);
+  }
+  .play[data-playing] {
+    background: var(--forest);
+    color: var(--lilac);
+  }
+  svg {
+    width: 18px;
+    fill: currentColor;
+  }
+  .icon-play {
+    translate: 3px 0;
+  }
+  .icon-pause,
+  [data-playing] .icon-play {
+    display: none;
+  }
+  [data-playing] .icon-pause {
+    display: inline;
+  }
+  @media (min-width: 769px) {
+    .play {
+      width: 40px;
+      height: 40px;
+    }
+    svg {
+      width: 16px;
+    }
+  }
+  .small {
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+  }
+</style>

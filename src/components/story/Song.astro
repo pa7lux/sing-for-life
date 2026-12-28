@@ -1,0 +1,66 @@
+---
+import PlayButton from '../PlayButton.astro';
+import Block from './Block.astro';
+
+interface Props {
+  track: string;
+  title: string;
+  note?: string;
+}
+
+const { track, title, note } = Astro.props;
+---
+
+<Block as="section" kind="song">
+  <div class="card">
+    <PlayButton track={track} label={title.replaceAll('\n', ', ')} />
+    <p class="title">{title}</p>
+    {note && <p class="note">{note}</p>}
+  </div>
+</Block>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    height: calc(160 * var(--u));
+    background: radial-gradient(circle closest-side, var(--lilac) 50%, transparent 110%) center / calc(200 * var(--u)) 100% no-repeat
+      var(--card);
+    text-align: center;
+  }
+  .card > :global(.play) {
+    position: absolute;
+    top: calc(26 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+  }
+  .title {
+    max-width: calc(300 * var(--u));
+    margin-top: calc(48 * var(--u));
+    font-size: calc(12 * var(--u));
+    line-height: calc(24 * var(--u));
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    white-space: pre-line;
+  }
+  .note {
+    font: calc(10 * var(--u)) / 2 var(--sans);
+  }
+  @media (min-width: 480px) {
+    .card > :global(.play) {
+      top: 50%;
+      left: calc(32 * var(--u));
+      translate: 0 -50%;
+    }
+    .title {
+      margin-top: 0;
+    }
+  }
+  @media (min-width: 960px) {
+    .title {
+      max-width: calc(390 * var(--u));
+    }
+  }
+</style>

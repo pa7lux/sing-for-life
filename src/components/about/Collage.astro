@@ -1,0 +1,196 @@
+---
+/** Texts, photos and place names scattered over a tall canvas. Positions live in content/collage.yaml. */
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import first from '../../assets/about/port-1.png';
+import second from '../../assets/about/port-2.png';
+import { getOrdered } from '../../lib/collections';
+import Placed from '../Placed.astro';
+
+const items = (await getOrdered('collage')).map(({ data }) => data);
+
+const fullSize = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(2000, src.width) })).src;
+const reveal = (delay: number) => `--reveal-time: ${delay > 1 ? 2 : 0.5}s; --reveal-delay: ${delay}s`;
+const paragraphs = (text: string) => text.split('\n\n');
+
+const signature = {
+  '1200': [486, 2437, 240],
+  '960': [366, 2836, 240],
+  '640': [206, 2930, 240],
+  '480': [126, 2922, 240],
+  '320': [9, 4228, 220],
+};
+---
+
+<section class="collage">
+  <h1 aria-label="Песни её стороны">
+    <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1s">Песни</span>
+    <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1.75s">её</span>
+    <span data-reveal style="--reveal-time: 1s; --reveal-delay: 2.5s">стороны</span>
+  </h1>
+  {
+    await Promise.all(
+      items.map(async (item) => {
+        if (item.kind === 'text')
+          return (
+            <Placed at={item.at} class="text prose" data-scroll={`drift:${item.drift}`}>
+              {paragraphs(item.text).map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </Placed>
+          );
+        if (item.kind === 'label')
+          return (
+            <Placed as="p" at={item.at} class="label" data-reveal>
+              <span data-reveal style={reveal(item.delay)}>
+                ● {item.text}
+              </span>
+            </Placed>
+          );
+        return (
+          <Placed
+            as="button"
+            type="button"
+            at={item.at}
+            class="photo"
+            aria-label={`Увеличить: ${item.alt || 'фотография экспедиции'}`}
+            data-zoom={await fullSize(item.photo)}
+            data-scroll={item.drift && `drift:${item.drift}`}
+          >
+            <span class="photo-inner" data-reveal={item.delay && ''} style={item.delay && reveal(item.delay)}>
+              <Image src={item.photo} alt={item.alt} widths={[320, 640, 960]} sizes="(min-width: 480px) 42vw, 94vw" />
+            </span>
+          </Placed>
+        );
+      }),
+    )
+  }
+  <Placed as="p" at={signature} class="signature" data-scroll="drift:-372">
+    <Image src={second} alt="" width={75} height={75} />
+    <Image src={first} alt="" width={75} height={75} />
+    Саша Гефен, Русина Лекух
+  </Placed>
+</section>
+
+<dialog class="lightbox" aria-label="Фотография">
+  <form method="dialog"><button aria-label="Закрыть"><img alt="" /></button></form>
+</dialog>
+
+<style>
+  .collage {
+    position: relative;
+    height: calc(4300 * var(--u));
+    overflow: hidden;
+  }
+  h1 {
+    position: absolute;
+    top: calc(253 * var(--u));
+    right: calc(9 * var(--u));
+    left: calc(9 * var(--u));
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: calc(30 * var(--u));
+    line-height: 1;
+    translate: 0 -50%;
+  }
+  h1 span:last-child {
+    text-align: right;
+  }
+  .text {
+    font-size: calc(15 * var(--u));
+    line-height: calc(18 * var(--u));
+  }
+  .text p:first-child {
+    text-indent: calc(100 * var(--u));
+  }
+  .label {
+    z-index: 2;
+    width: auto;
+    font: calc(8 * var(--u)) / 1.5 var(--sans);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .label span {
+    display: block;
+  }
+  .photo {
+    z-index: 1;
+    cursor: zoom-in;
+  }
+  .photo-inner {
+    display: block;
+  }
+  .photo img {
+    width: 100%;
+    height: auto;
+  }
+  .signature {
+    display: flex;
+    align-items: center;
+    font-size: calc(12 * var(--u));
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .signature img {
+    width: calc(25 * var(--u));
+    height: auto;
+    margin-right: calc(-8 * var(--u));
+    border-radius: 50%;
+  }
+  .signature img:last-of-type {
+    margin-right: calc(6 * var(--u));
+  }
+
+  .lightbox {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .lightbox img {
+    max-width: min(1000px, 90vw);
+    max-height: 90vh;
+    cursor: zoom-out;
+  }
+
+  @media (min-width: 480px) {
+    .collage {
+      height: calc(3000 * var(--u));
+    }
+    h1 {
+      top: calc(244 * var(--u));
+      font-size: calc(50 * var(--u));
+    }
+    .signature {
+      font-size: calc(15 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    h1 {
+      top: calc(247 * var(--u));
+      font-size: calc(60 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    h1 {
+      top: calc(309 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    .collage {
+      height: calc(2400 * var(--u));
+    }
+    h1 {
+      top: calc(326 * var(--u));
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/lightbox';
+</script>

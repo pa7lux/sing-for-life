@@ -1,0 +1,62 @@
+---
+/**
+ * A block in the reading column. Vertical rhythm lives here: every kind of block
+ * keeps its own space above and below, so stories never set margins by hand.
+ */
+import type { HTMLTag, Polymorphic } from 'astro/types';
+
+type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
+  kind: 'lead' | 'narration' | 'talk' | 'quote' | 'photo' | 'portrait' | 'caption' | 'song' | 'credits';
+  class?: string;
+};
+
+const { as: Tag = 'div', kind, class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['block', kind, className]} {...rest}><slot /></Tag>
+
+<style>
+  .block {
+    box-sizing: content-box;
+    width: var(--column);
+    margin-inline: auto;
+    padding-block: 15px;
+  }
+  .lead {
+    padding-top: 30px;
+  }
+  .portrait {
+    padding-block: calc(24 * var(--u)) 0;
+  }
+  .caption {
+    padding-block: 0;
+  }
+  .credits {
+    padding-block: 30px 0;
+  }
+  .portrait + .talk {
+    padding-top: calc(24 * var(--u));
+  }
+  @media (min-width: 640px) {
+    .lead {
+      padding-block: 60px 30px;
+    }
+    .talk,
+    .quote,
+    .song {
+      padding-block: 30px;
+    }
+    .narration {
+      padding-block: 15px 30px;
+    }
+    .portrait {
+      padding-top: calc(64 * var(--u));
+    }
+    .portrait + .talk {
+      padding-top: 15px;
+    }
+    .credits {
+      padding-block: 60px 30px;
+    }
+  }
+</style>

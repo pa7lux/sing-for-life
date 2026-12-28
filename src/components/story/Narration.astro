@@ -1,0 +1,22 @@
+---
+/** The authors' own voice between the interviews. */
+import Block from './Block.astro';
+---
+
+<Block kind="narration" class="prose narration-text"><slot /></Block>
+
+<style>
+  .narration-text {
+    color: var(--forest);
+    font-family: var(--sans);
+    font-size: calc(16 * var(--u));
+    line-height: calc(22 * var(--u));
+    letter-spacing: 0.25px;
+  }
+  @media (min-width: 480px) {
+    .narration-text {
+      font-size: calc(14 * var(--u));
+      line-height: calc(20 * var(--u));
+    }
+  }
+</style>

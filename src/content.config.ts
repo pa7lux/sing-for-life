@@ -1,0 +1,133 @@
+import { defineCollection, reference } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/** Position of an element on the canvas for each breakpoint: [left, top, width] in design pixels. */
+const placement = z.record(z.string(), z.tuple([z.number(), z.number(), z.number()]));
+
+const stories = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/stories' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      heading: z.array(z.string()),
+      region: z.string(),
+      season: z.string().optional(),
+      coordinates: z.string(),
+      hero: image(),
+      heroFocus: z.string().default('50% 50%'),
+      heroFocusMobile: z.string().optional(),
+      share: image().optional(),
+      interlude: z.boolean().default(false),
+      /** Interview text takes the full column when there are no names on the left. */
+      wideInterview: z.boolean().default(false),
+      /** Photos in the sliding row after the credits. */
+      epilogue: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+      credits: z.object({ text: z.array(z.string()), photo: z.array(z.string()) }),
+      next: z.object({
+        story: reference('stories'),
+        label: z.string(),
+        image: image(),
+        focus: z.string().default('50% 50%'),
+        brightness: z.number().min(0).max(1).default(0.5),
+      }),
+      notes: z.record(z.string(), z.string()).default({}),
+      largeNotes: z.boolean().default(false),
+    }),
+});
+
+const tracks = defineCollection({
+  loader: file('./src/content/tracks.yaml'),
+  schema: z.object({ src: z.url() }),
+});
+
+const songs = defineCollection({
+  loader: file('./src/content/songs.yaml'),
+  schema: z.object({
+    title: z.string(),
+    performer: z.string(),
+    place: z.string(),
+    season: z.string(),
+    story: reference('stories'),
+    track: reference('tracks'),
+    lyrics: z.string().optional(),
+  }),
+});
+
+const voices = defineCollection({
+  loader: file('./src/content/voices.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      quote: z.string(),
+      place: z.string(),
+      story: reference('stories'),
+      photo: image(),
+    }),
+});
+
+const places = defineCollection({
+  loader: file('./src/content/places.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      expedition: z.string(),
+      season: z.string(),
+      height: z.record(z.string(), z.number()),
+      photo: image(),
+      map: image(),
+      mapAt: placement,
+      pins: z.array(
+        z.object({
+          label: z.string(),
+          story: reference('stories').optional(),
+          stories: z.array(z.object({ label: z.string(), story: reference('stories') })).optional(),
+          listAt: placement.optional(),
+          track: reference('tracks'),
+          at: placement,
+        }),
+      ),
+    }),
+});
+
+const press = defineCollection({
+  loader: file('./src/content/press.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      outlet: z.string(),
+      date: z.string(),
+      url: z.url(),
+      photo: image(),
+    }),
+});
+
+const drawings = defineCollection({
+  loader: file('./src/content/drawings.yaml'),
+  schema: ({ image }) => z.object({ row: z.number(), image: image(), at: placement }),
+});
+
+const collage = defineCollection({
+  loader: file('./src/content/collage.yaml'),
+  schema: ({ image }) =>
+    z.discriminatedUnion('kind', [
+      z.object({
+        kind: z.literal('text'),
+        text: z.string(),
+        at: placement,
+        drift: z.number(),
+      }),
+      z.object({
+        kind: z.literal('photo'),
+        photo: image(),
+        alt: z.string(),
+        at: placement,
+        drift: z.number().optional(),
+        delay: z.number().optional(),
+      }),
+      z.object({ kind: z.literal('label'), text: z.string(), at: placement, delay: z.number() }),
+    ]),
+});
+
+export const collections = { stories, tracks, songs, voices, drawings, places, collage, press };

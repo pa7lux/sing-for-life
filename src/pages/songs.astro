@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import background from '../assets/songs/songs-back.jpg';
+import PlayButton from '../components/PlayButton.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Tooltips from '../components/Tooltips.astro';
+import Base from '../layouts/Base.astro';
+import { getOrdered } from '../lib/collections';
+
+const songs = await getOrdered('songs');
+const lyrics = songs.map(({ id, data }) => ({
+  id: `lyrics-${id}`,
+  text: data.lyrics ?? 'Скоро здесь будет текст',
+}));
+---
+
+<Base title="Песни" description="Музыка, которую мы собрали" share={background} logoColor="#f3effd">
+  <Image
+    class="background"
+    src={background}
+    alt=""
+    widths={[1280, 1920, 2560]}
+    sizes="max(100vw, 150vh)"
+    loading="eager"
+  />
+  <div class="page">
+    <SectionHeader title="Песни" count={songs.length}>
+      <p>
+        Песня — это часть повседневной жизни. Способ переживать потери, хранить память и чувствовать принадлежность к
+        сообществу.
+      </p>
+      <p>
+        Некоторые из собранных нами песен относятся к «традиционному фольклору», то есть найдены и записаны в
+        экспедициях. Другие композиции - авторские, но являются важной частью идентичности наших героинь.
+      </p>
+    </SectionHeader>
+
+    <ol data-reveal style="--reveal-time: 0.5s; --reveal-delay: 0.5s">
+      {
+        songs.map(({ id, data: song }) => (
+          <li>
+            <PlayButton track={song.track.id} label={song.title.replaceAll('\n', ' ')} variant="solid" />
+            <a class="title" href={`/${song.story.id}`}>
+              {song.title}
+            </a>
+            <a class="origin" href={`/${song.story.id}`} tabindex="-1">
+              {song.performer}
+              <span>{song.place}</span>
+              <span>● {song.season}</span>
+            </a>
+            <button type="button" class="lyrics" data-tooltip={`lyrics-${id}`} aria-expanded="false">
+              Текст
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <Tooltips items={lyrics} size={18} />
+</Base>
+
+<style>
+  .background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page {
+    position: relative;
+    --header-height: calc(480 * var(--u));
+    padding-bottom: calc(60 * var(--u));
+    color: var(--lilac);
+  }
+  ol {
+    border-radius: 25px 25px 0 0;
+    backdrop-filter: blur(20px);
+  }
+  li {
+    display: grid;
+    grid-template-columns: calc(67.5 * var(--u)) 1fr auto;
+    align-content: start;
+    height: calc(100 * var(--u));
+    padding: calc(14 * var(--u)) calc(10 * var(--u)) 0;
+  }
+  li > :global(.play) {
+    grid-row: span 2;
+  }
+  .title {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: pre-line;
+  }
+  .origin {
+    grid-column: 2 / -1;
+    margin-top: calc(8 * var(--u));
+    font: calc(10 * var(--u)) / 1 var(--sans);
+  }
+  .origin span {
+    display: block;
+    color: rgb(243 239 255 / 0.65);
+  }
+  .lyrics {
+    grid-row: 1;
+    grid-column: 3;
+    width: calc(50 * var(--u));
+    height: calc(26 * var(--u));
+    margin-top: calc(5 * var(--u));
+    border-radius: 30px;
+    background: rgb(243 239 255 / 0.15);
+    font: calc(8 * var(--u)) / 1.5 var(--sans);
+  }
+  .lyrics:hover {
+    background: rgb(243 239 255 / 0.3);
+  }
+  @media (min-width: 480px) {
+    .page {
+      --header-height: calc(510 * var(--u));
+    }
+    ol {
+      width: calc(460 * var(--u));
+      margin-inline: auto;
+    }
+    li {
+      grid-template-columns:
+        calc(43.5 * var(--u)) calc(158.5 * var(--u)) calc(148 * var(--u))
+        auto;
+      align-items: center;
+      align-content: center;
+      height: calc(70 * var(--u));
+      padding: 0 0 0 calc(29 * var(--u));
+    }
+    li > :global(.play) {
+      grid-row: auto;
+    }
+    .title {
+      margin: 0;
+      padding-right: calc(10 * var(--u));
+      font-size: calc(12 * var(--u));
+    }
+    .origin {
+      grid-column: auto;
+      margin: 0;
+      padding-right: calc(10 * var(--u));
+      font-size: calc(8 * var(--u));
+    }
+    .lyrics {
+      grid-column: 4;
+      margin: 0;
+    }
+  }
+  @media (min-width: 640px) {
+    .page {
+      --header-height: calc(460 * var(--u));
+    }
+    ol {
+      width: calc(620 * var(--u));
+    }
+    li {
+      grid-template-columns:
+        calc(45.5 * var(--u)) calc(198 * var(--u)) calc(242 * var(--u))
+        auto;
+      padding-left: calc(35 * var(--u));
+    }
+    .lyrics {
+      width: calc(65 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    .page {
+      --header-height: calc(410 * var(--u));
+    }
+    ol {
+      width: calc(625 * var(--u));
+    }
+    li {
+      grid-template-columns:
+        calc(40.5 * var(--u)) calc(236 * var(--u)) calc(208 * var(--u))
+        auto;
+      padding-left: calc(37.5 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    .page {
+      --header-height: calc(430 * var(--u));
+      --header-top: calc(103 * var(--u));
+    }
+    p {
+      width: calc(627 * var(--u));
+    }
+    p:first-child {
+      margin-top: calc(18 * var(--u));
+    }
+    ol {
+      width: calc(589 * var(--u));
+    }
+    li {
+      grid-template-columns:
+        calc(52.5 * var(--u)) calc(196.5 * var(--u)) calc(183.5 * var(--u))
+        auto;
+      padding-left: calc(41.5 * var(--u));
+    }
+  }
+</style>

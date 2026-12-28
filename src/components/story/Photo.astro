@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { storyImage } from '../../lib/images';
+import Block from './Block.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  /** Half the usual width on phones. */
+  small?: boolean;
+}
+
+const { src, alt, small = false } = Astro.props;
+const image = storyImage(Astro.params.story, src);
+---
+
+<Block as="figure" kind="photo">
+  <Image
+    class:list={['photo', { small }]}
+    src={image}
+    alt={alt}
+    style={`--ratio:${(image.width / image.height).toFixed(4)}`}
+    widths={[480, 800, 1200, 1800]}
+    sizes="(min-width: 1200px) 50vw, (min-width: 960px) 65vw, 96vw"
+  />
+</Block>
+
+<style>
+  /* The size is known before the file loads, so the text below never jumps. */
+  .photo {
+    --max-width: 100%;
+    --max-height: calc(225 * var(--u));
+    width: min(var(--max-width), var(--max-height) * var(--ratio));
+    height: auto;
+    margin-inline: auto;
+  }
+  .small {
+    --max-width: calc(165 * var(--u));
+  }
+  @media (min-width: 480px) {
+    .photo {
+      --max-width: 100%;
+      --max-height: calc(346 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    .photo {
+      --max-height: calc(465 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    .photo {
+      --max-height: calc(441 * var(--u));
+    }
+  }
+</style>

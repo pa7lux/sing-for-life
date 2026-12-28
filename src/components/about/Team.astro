@@ -1,0 +1,85 @@
+---
+import thanks from '../../content/thanks.json';
+
+const team = [
+  ['Авторки', 'Русина Лекух, Саша Гефен'],
+  ['Продюсерки Владимирской экспедиции', '«МИРА центр»'],
+  ['Продюсерка Пермской экспедиции', 'Кристина Брем'],
+  ['Продюсерка Карельской экспедиции', 'Катя Антипина'],
+  ['Фотограф', 'Павел Басин'],
+  ['Арт-директор сайта', 'Павел Пахомов'],
+];
+---
+
+<section>
+  <h2>Команда проекта</h2>
+  <ul>
+    {
+      team.map(([role, people]) => (
+        <li>
+          {role} — {people}
+        </li>
+      ))
+    }
+  </ul>
+  <h2>Благодарим за финансовую поддержку наших друзей, среди которых:</h2>
+  <p class="prose">
+    {thanks.join(', ')}, и многие другие. Если вы участвовали в краудфандинге, и мы ненароком пропустили ваше имя,
+    пожалуйста, напишите нам на{' '}
+    <a href="mailto:singing.alongside.her@gmail.com">singing.alongside.her@gmail.com</a>, и мы с радостью добавим его
+    в этот список.
+  </p>
+</section>
+
+<style>
+  section {
+    position: relative;
+    top: calc(12 * var(--u));
+    margin-inline: calc(10 * var(--u));
+    padding-block: calc(16 * var(--u)) calc(40 * var(--u));
+    border-top: 1px solid var(--forest);
+    font-size: calc(12 * var(--u));
+    line-height: calc(14 * var(--u));
+  }
+  h2 {
+    margin-bottom: calc(6 * var(--u));
+    font: calc(12 * var(--u)) / calc(14 * var(--u)) var(--sans);
+  }
+  ul {
+    margin-bottom: calc(18 * var(--u));
+  }
+  @media (min-width: 480px) {
+    section {
+      font-size: calc(15 * var(--u));
+      line-height: calc(18 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    section {
+      margin-inline: calc(90 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    section {
+      top: calc(30 * var(--u));
+      display: grid;
+      grid-template-columns: calc(235 * var(--u)) 1fr;
+      row-gap: calc(35 * var(--u));
+      margin-inline: calc(167 * var(--u));
+      padding-block: calc(30 * var(--u)) calc(80 * var(--u));
+    }
+    h2 {
+      max-width: calc(171 * var(--u));
+    }
+    h2,
+    ul {
+      margin: 0;
+    }
+  }
+  @media (min-width: 1200px) {
+    section {
+      grid-template-columns: calc(296 * var(--u)) 1fr;
+      margin-inline: calc(207 * var(--u));
+    }
+  }
+</style>

@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import first from '../assets/home/dsc04642.jpg';
+import second from '../assets/home/dsc04677.jpg';
+import third from '../assets/home/dsc04638.jpg';
+import ThemeButton from '../components/ThemeButton.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+
+const photos = [first, second, third];
+---
+
+<Base title={site.name} description={site.description} share={first} footer={false}>
+  <ThemeButton />
+  <section class="cover">
+    <div class="photos">
+      {
+        photos.map((photo, index) => (
+          <Image
+            src={photo}
+            alt=""
+            widths={[800, 1280, 1920, 2560]}
+            sizes="max(100vw, 150vh)"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : undefined}
+          />
+        ))
+      }
+    </div>
+
+    <h1 aria-label={site.name}>
+      <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1s">Песни</span>
+      <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1.75s">её</span>
+      <span data-reveal style="--reveal-time: 1s; --reveal-delay: 2.5s">стороны</span>
+    </h1>
+
+    <p class="tagline" data-reveal style="--reveal-time: 1s; --reveal-delay: 4s">
+      Истории женщин, для которых песня – способ быть
+    </p>
+
+    <a class="about" href="/about" data-reveal style="--reveal-time: 1s; --reveal-delay: 5s">⭢ О ПРОЕКТЕ</a>
+  </section>
+</Base>
+
+<style>
+  .cover {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: calc(550 * var(--u));
+    overflow: hidden;
+    background: var(--forest);
+    color: var(--lilac);
+  }
+
+  /* Three photos dissolve into one another in a 30-second loop. */
+  .photos img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photos img:nth-child(1) {
+    z-index: 3;
+    animation: first 30s linear infinite;
+  }
+  .photos img:nth-child(2) {
+    z-index: 2;
+    animation: second 30s linear infinite;
+  }
+  .photos::after {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    background: rgb(0 0 0 / 0.1);
+  }
+  @keyframes first {
+    0%,
+    16.6%,
+    100% {
+      opacity: 1;
+    }
+    33.3%,
+    83.3% {
+      opacity: 0;
+    }
+  }
+  @keyframes second {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    66.6%,
+    99.9% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photos img {
+      animation: none !important;
+    }
+  }
+
+  h1,
+  .tagline,
+  .about {
+    position: absolute;
+    z-index: 5;
+  }
+  h1 {
+    top: 45%;
+    right: calc(9 * var(--u));
+    left: calc(9 * var(--u));
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: calc(30 * var(--u));
+    line-height: 1;
+    translate: 0 -50%;
+  }
+  h1 span:last-child {
+    text-align: right;
+  }
+  .tagline {
+    bottom: calc(194 * var(--u));
+    left: calc(165 * var(--u));
+    width: calc(127 * var(--u));
+    font: calc(12 * var(--u)) / 1 var(--sans);
+  }
+  .about {
+    bottom: calc(54 * var(--u));
+    left: calc(9 * var(--u));
+    display: grid;
+    place-items: center;
+    width: calc(100 * var(--u));
+    height: calc(100 * var(--u));
+    border: 1px solid;
+    border-radius: 50%;
+    font: calc(10 * var(--u)) / 1 var(--sans);
+  }
+  @media (hover: hover) {
+    .about:hover {
+      background: rgb(243 239 255 / 0.15);
+    }
+  }
+  @media (min-width: 480px) {
+    h1 {
+      top: 49%;
+      font-size: calc(50 * var(--u));
+    }
+    .tagline {
+      bottom: calc(53 * var(--u));
+      left: calc(243 * var(--u));
+      width: calc(210 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .about {
+      bottom: calc(39 * var(--u));
+      left: calc(42 * var(--u));
+      width: calc(139 * var(--u));
+      height: calc(139 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    h1 {
+      font-size: calc(60 * var(--u));
+    }
+    .tagline {
+      bottom: calc(100 * var(--u));
+      left: calc(356 * var(--u));
+      width: calc(270 * var(--u));
+    }
+    .about {
+      bottom: calc(79 * var(--u));
+      left: calc(145 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    .cover {
+      min-height: calc(660 * var(--u));
+    }
+    .tagline {
+      bottom: calc(50 * var(--u));
+      left: calc(479 * var(--u));
+      width: calc(341 * var(--u));
+    }
+    .about {
+      bottom: calc(25 * var(--u));
+      left: calc(173 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    .tagline {
+      bottom: calc(64 * var(--u));
+      left: calc(799 * var(--u));
+      width: calc(298 * var(--u));
+    }
+    .about {
+      bottom: calc(84 * var(--u));
+      left: calc(291 * var(--u));
+    }
+  }
+</style>

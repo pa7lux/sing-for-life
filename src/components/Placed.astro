@@ -1,0 +1,51 @@
+---
+/** Puts its content at an exact spot of the nearest positioned section, with its own spot per breakpoint. */
+import type { HTMLTag, Polymorphic } from 'astro/types';
+import { placementStyle, type Placement } from '../lib/placement';
+
+type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & { at: Placement; class?: string; style?: string };
+
+const { as: Tag = 'div', at, class: className, style = '', ...rest } = Astro.props;
+---
+
+<Tag class:list={['placed', className]} style={`${placementStyle(at)};${style}`} {...rest}><slot /></Tag>
+
+<style>
+  .placed {
+    --x: var(--x320, var(--x480, var(--x640, var(--x960, var(--x1200)))));
+    --y: var(--y320, var(--y480, var(--y640, var(--y960, var(--y1200)))));
+    --w: var(--w320, var(--w480, var(--w640, var(--w960, var(--w1200)))));
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    left: calc(var(--x) * var(--u));
+    width: calc(var(--w) * var(--u));
+  }
+  @media (min-width: 480px) {
+    .placed {
+      --x: var(--x480, var(--x640, var(--x960, var(--x1200))));
+      --y: var(--y480, var(--y640, var(--y960, var(--y1200))));
+      --w: var(--w480, var(--w640, var(--w960, var(--w1200))));
+    }
+  }
+  @media (min-width: 640px) {
+    .placed {
+      --x: var(--x640, var(--x960, var(--x1200)));
+      --y: var(--y640, var(--y960, var(--y1200)));
+      --w: var(--w640, var(--w960, var(--w1200)));
+    }
+  }
+  @media (min-width: 960px) {
+    .placed {
+      --x: var(--x960, var(--x1200));
+      --y: var(--y960, var(--y1200));
+      --w: var(--w960, var(--w1200));
+    }
+  }
+  @media (min-width: 1200px) {
+    .placed {
+      --x: var(--x1200);
+      --y: var(--y1200);
+      --w: var(--w1200);
+    }
+  }
+</style>

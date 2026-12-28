@@ -1,0 +1,34 @@
+---
+/** Small two-tone portrait of the woman who speaks next. */
+import DuotoneImage from '../DuotoneImage.astro';
+import { storyImage } from '../../lib/images';
+import Block from './Block.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<Block as="figure" kind="portrait">
+  <DuotoneImage class="portrait-photo" src={storyImage(Astro.params.story, src)} alt={alt} size={196} />
+</Block>
+
+<style>
+  .portrait-photo {
+    width: calc(144 * var(--u));
+    margin-inline: auto;
+  }
+  @media (min-width: 480px) {
+    .portrait-photo {
+      width: calc(140 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    .portrait-photo {
+      width: calc(196 * var(--u));
+    }
+  }
+</style>

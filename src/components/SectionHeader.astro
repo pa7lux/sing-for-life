@@ -1,0 +1,76 @@
+---
+/**
+ * Top of the "Места", "Истории" and "Песни" pages.
+ * A page may tune --header-height, --header-top and --intro-left.
+ */
+interface Props {
+  title: string;
+  count: number;
+}
+
+const { title, count } = Astro.props;
+---
+
+<header>
+  <h1 data-reveal>
+    {title}
+    <span class="count" data-reveal style="--reveal-delay: 1s">({count})</span>
+  </h1>
+  <div class="intro prose" data-reveal style="--reveal-delay: 0.5s"><slot /></div>
+</header>
+
+<style>
+  header {
+    min-height: var(--header-height, calc(400 * var(--u)));
+    padding: calc(112 * var(--u)) calc(9 * var(--u)) calc(20 * var(--u));
+  }
+  h1 {
+    display: flex;
+    font: calc(80 * var(--u)) / 1 var(--sans);
+    letter-spacing: -3px;
+  }
+  .count {
+    margin-top: calc(10 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .intro {
+    margin-top: calc(-6 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: 1;
+  }
+  @media (min-width: 480px) {
+    header {
+      padding-top: calc(123 * var(--u));
+    }
+    .count {
+      margin-top: calc(13 * var(--u));
+      font-size: calc(10 * var(--u));
+      line-height: 1;
+    }
+    .intro {
+      margin-top: calc(-3 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    header {
+      padding-top: calc(130 * var(--u));
+    }
+  }
+  @media (min-width: 960px) {
+    .intro {
+      margin: calc(-30 * var(--u)) 0 0 var(--intro-left, calc(242 * var(--u)));
+    }
+  }
+  @media (min-width: 1200px) {
+    header {
+      padding-top: var(--header-top, calc(121 * var(--u)));
+    }
+    .intro {
+      width: calc(600 * var(--u));
+      margin: calc(-31 * var(--u)) 0 0 calc(297 * var(--u));
+    }
+  }
+</style>

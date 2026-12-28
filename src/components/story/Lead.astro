@@ -1,0 +1,12 @@
+---
+import Block from './Block.astro';
+---
+
+<Block kind="lead" class="prose lead-text"><slot /></Block>
+
+<style>
+  .lead-text {
+    font-size: calc(24 * var(--u));
+    line-height: 1;
+  }
+</style>

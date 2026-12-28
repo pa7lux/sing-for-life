@@ -1,0 +1,41 @@
+---
+import share from '../assets/home/dsc04642.jpg';
+import Base from '../layouts/Base.astro';
+import { sections } from '../lib/site';
+---
+
+<Base title="Страница не найдена" description="Такой страницы нет" share={share} logoColor="var(--forest)" noindex>
+  <section>
+    <h1>Такой страницы нет</h1>
+    <p>
+      Зато есть {sections.map(({ href, label }, index) => (
+        <>
+          {index > 0 && ', '}
+          <a href={href}>{label}</a>
+        </>
+      ))}.
+    </p>
+  </section>
+</Base>
+
+<style>
+  section {
+    display: grid;
+    align-content: center;
+    min-height: 80vh;
+    padding: calc(10 * var(--u));
+    background: var(--lilac);
+    color: var(--forest);
+    font-size: 20px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  h1 {
+    font-size: calc(40 * var(--u));
+    line-height: 1.2;
+  }
+  a {
+    border-bottom: 1px solid;
+    color: var(--bronze);
+  }
+</style>

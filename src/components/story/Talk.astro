@@ -1,0 +1,58 @@
+---
+/** The heroine speaks. Her name stands to the left of the text, on phones above it. */
+import { getEntry } from 'astro:content';
+import Block from './Block.astro';
+
+interface Props {
+  speaker?: string;
+}
+
+const { speaker } = Astro.props;
+const story = await getEntry('stories', Astro.params.story!);
+---
+
+<Block as="section" kind="talk" class:list={['talk-grid', { wide: story?.data.wideInterview }]}>
+  {speaker && <h2>{speaker}</h2>}
+  <div class="prose speech"><slot /></div>
+</Block>
+
+<style>
+  .talk-grid {
+    display: grid;
+  }
+  h2 {
+    margin-bottom: 1px;
+    font: calc(24 * var(--u)) / 1 var(--sans);
+    white-space: pre-line;
+  }
+  .speech {
+    font-size: calc(16 * var(--u));
+    line-height: calc(24 * var(--u));
+  }
+  @media (min-width: 480px) {
+    .talk-grid {
+      grid-template-columns: calc(160 * var(--u)) 1fr;
+    }
+    .talk-grid.wide {
+      grid-template-columns: calc(77 * var(--u)) calc(300 * var(--u));
+    }
+    .speech {
+      grid-column: 2;
+      font-size: calc(15 * var(--u));
+      line-height: calc(23 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    .talk-grid.wide {
+      grid-template-columns: calc(160 * var(--u)) 1fr;
+    }
+  }
+  @media (min-width: 1200px) {
+    .talk-grid {
+      grid-template-columns: calc(198 * var(--u)) 1fr;
+    }
+    .talk-grid.wide {
+      grid-template-columns: 0 1fr;
+    }
+  }
+</style>

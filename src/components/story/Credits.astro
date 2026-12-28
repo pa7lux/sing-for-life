@@ -1,0 +1,56 @@
+---
+import Block from './Block.astro';
+
+interface Props {
+  text: string[];
+  photo: string[];
+}
+
+const { text, photo } = Astro.props;
+const groups = [
+  { role: 'Текст', people: text },
+  { role: 'Фото', people: photo },
+];
+---
+
+<Block as="dl" kind="credits" class="credits-list">
+  {
+    groups.map(({ role, people }) => (
+      <div>
+        <dt>{role}</dt>
+        {people.map((name) => (
+          <dd>{name}</dd>
+        ))}
+      </div>
+    ))
+  }
+</Block>
+
+<style>
+  .credits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-block: 0;
+    font: calc(10 * var(--u)) / 1.5 var(--sans);
+  }
+  .credits-list > div {
+    display: grid;
+    grid-template-columns: calc(37 * var(--u)) 1fr;
+    align-content: start;
+  }
+  dd {
+    grid-column: 2;
+    font-family: var(--serif);
+    margin: 0;
+  }
+  @media (min-width: 640px) {
+    .credits-list {
+      font-size: calc(8 * var(--u));
+    }
+  }
+  @media (min-width: 1200px) {
+    .credits-list > div {
+      grid-template-columns: calc(50 * var(--u)) 1fr;
+    }
+  }
+</style>
