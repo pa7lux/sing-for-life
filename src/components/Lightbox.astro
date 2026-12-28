@@ -1,0 +1,30 @@
+---
+/** One window for the page: shows the large copy of any photo inside a button with data-zoom="<url>". */
+---
+
+<dialog class="lightbox">
+  <form method="dialog"><button aria-label="Закрыть"><img alt="" /></button></form>
+</dialog>
+
+<style>
+  .lightbox {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .lightbox img {
+    max-width: min(1000px, 90vw);
+    max-height: 90vh;
+    cursor: zoom-out;
+  }
+</style>
+
+<script>
+  import '../scripts/lightbox';
+</script>

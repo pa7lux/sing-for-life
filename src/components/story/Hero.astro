@@ -23,16 +23,7 @@ const { hero, heroFocus, heroFocusMobile, heading, region, season, coordinates, 
     {season && <p class="season">● {season}</p>}
   </div>
   <div class="panel">
-    <h1>
-      {
-        heading.map((line, index) => (
-          <>
-            {index > 0 && <br />}
-            {line}
-          </>
-        ))
-      }
-    </h1>
+    <h1>{heading}</h1>
     <p class="region">{region}</p>
     <p class="coordinates">{coordinates}</p>
   </div>
@@ -71,6 +62,7 @@ const { hero, heroFocus, heroFocusMobile, heading, region, season, coordinates, 
   h1 {
     font: calc(24 * var(--u)) / 1 var(--serif);
     text-align: center;
+    white-space: pre-line;
   }
   .region,
   .coordinates {

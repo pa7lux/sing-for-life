@@ -1,17 +1,18 @@
 ---
-/** Explanations opened by any element with data-tooltip="<id>". */
+/** Explanations opened by a click on any element with data-tooltip="<id>"; with data-hover also by pointing at it. */
 interface Props {
   items: { id: string; text: string }[];
-  /** Font size in px on wide screens. */
-  size?: 15 | 18 | 30;
+  /** Font size and width in px on wide screens. */
+  fontSize?: number;
+  maxWidth?: number;
 }
 
-const { items, size = 15 } = Astro.props;
+const { items, fontSize = 15, maxWidth = 416 } = Astro.props;
 ---
 
 {
   items.map(({ id, text }) => (
-    <div class="tooltip" id={id} popover="manual" role="note" style={`--size:${size}px`}>
+    <div class="tooltip" id={id} popover="manual" role="note" style={`--font-size:${fontSize}px;--max-width:${maxWidth}px`}>
       {text}
     </div>
   ))
@@ -48,14 +49,14 @@ const { items, size = 15 } = Astro.props;
       opacity: 0;
     }
   }
-  @media (min-width: 641px) {
+  @media (min-width: 640px) {
     .tooltip {
       inset: auto 20px 20px auto;
-      max-width: 360px;
+      max-width: var(--max-width);
       max-height: min(70vh, 520px);
       padding: 24px 28px;
       border-radius: 12px;
-      font-size: var(--size);
+      font-size: var(--font-size);
     }
   }
 </style>

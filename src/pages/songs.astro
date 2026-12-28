@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import background from '../assets/songs/songs-back.jpg';
 import PlayButton from '../components/PlayButton.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import StoryLink from '../components/StoryLink.astro';
 import Tooltips from '../components/Tooltips.astro';
 import Base from '../layouts/Base.astro';
 import { getOrdered } from '../lib/collections';
@@ -14,7 +15,7 @@ const lyrics = songs.map(({ id, data }) => ({
 }));
 ---
 
-<Base title="Песни" description="Музыка, которую мы собрали" share={background} logoColor="#f3effd">
+<Base title="Песни" description="Музыка, которую мы собрали" share={background} logoColor="var(--lilac)">
   <Image
     class="background"
     src={background}
@@ -40,15 +41,22 @@ const lyrics = songs.map(({ id, data }) => ({
         songs.map(({ id, data: song }) => (
           <li>
             <PlayButton track={song.track.id} label={song.title.replaceAll('\n', ' ')} variant="solid" />
-            <a class="title" href={`/${song.story.id}`}>
+            <StoryLink class="title" story={song.story}>
               {song.title}
-            </a>
-            <a class="origin" href={`/${song.story.id}`} tabindex="-1">
+            </StoryLink>
+            <StoryLink class="origin" story={song.story}>
               {song.performer}
               <span>{song.place}</span>
               <span>● {song.season}</span>
-            </a>
-            <button type="button" class="lyrics" data-tooltip={`lyrics-${id}`} aria-expanded="false">
+            </StoryLink>
+            <button
+              type="button"
+              class="lyrics"
+              data-tooltip={`lyrics-${id}`}
+              aria-controls={`lyrics-${id}`}
+              aria-expanded="false"
+              aria-label={`Текст песни: ${song.title.replaceAll('\n', ' ')}`}
+            >
               Текст
             </button>
           </li>
@@ -56,7 +64,7 @@ const lyrics = songs.map(({ id, data }) => ({
       }
     </ol>
   </div>
-  <Tooltips items={lyrics} size={18} />
+  <Tooltips items={lyrics} fontSize={18} maxWidth={360} />
 </Base>
 
 <style>
@@ -87,21 +95,21 @@ const lyrics = songs.map(({ id, data }) => ({
   li > :global(.play) {
     grid-row: span 2;
   }
-  .title {
+  ol :global(.title) {
     margin-top: calc(6 * var(--u));
     font-size: calc(16 * var(--u));
     line-height: 1;
     text-transform: uppercase;
     white-space: pre-line;
   }
-  .origin {
+  ol :global(.origin) {
     grid-column: 2 / -1;
     margin-top: calc(8 * var(--u));
     font: calc(10 * var(--u)) / 1 var(--sans);
   }
   .origin span {
     display: block;
-    color: rgb(243 239 255 / 0.65);
+    color: color-mix(in srgb, var(--lilac) 65%, transparent);
   }
   .lyrics {
     grid-row: 1;
@@ -110,11 +118,11 @@ const lyrics = songs.map(({ id, data }) => ({
     height: calc(26 * var(--u));
     margin-top: calc(5 * var(--u));
     border-radius: 30px;
-    background: rgb(243 239 255 / 0.15);
+    background: color-mix(in srgb, var(--lilac) 15%, transparent);
     font: calc(8 * var(--u)) / 1.5 var(--sans);
   }
   .lyrics:hover {
-    background: rgb(243 239 255 / 0.3);
+    background: color-mix(in srgb, var(--lilac) 30%, transparent);
   }
   @media (min-width: 480px) {
     .page {
@@ -136,12 +144,12 @@ const lyrics = songs.map(({ id, data }) => ({
     li > :global(.play) {
       grid-row: auto;
     }
-    .title {
+    ol :global(.title) {
       margin: 0;
       padding-right: calc(10 * var(--u));
       font-size: calc(12 * var(--u));
     }
-    .origin {
+    ol :global(.origin) {
       grid-column: auto;
       margin: 0;
       padding-right: calc(10 * var(--u));

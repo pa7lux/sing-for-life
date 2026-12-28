@@ -5,7 +5,7 @@ const picture = dialog.querySelector('img')!;
 for (const trigger of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
   trigger.addEventListener('click', () => {
     picture.src = trigger.dataset.zoom!;
-    picture.alt = trigger.querySelector('img')?.alt ?? '';
+    dialog.setAttribute('aria-label', trigger.querySelector('img')?.alt || 'Фотография');
     dialog.showModal();
   });
 }

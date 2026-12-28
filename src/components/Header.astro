@@ -1,7 +1,16 @@
 ---
-import { regions, sections } from '../lib/site';
+import { getOrdered, storyPath } from '../lib/collections';
+import { pagePath, sections } from '../lib/site';
 
-const current = Astro.url.pathname.replace(/\.html$/, '');
+const current = pagePath(Astro.url);
+const regions = await Promise.all(
+  (await getOrdered('menu')).map(async ({ data: { region, stories } }) => ({
+    region,
+    stories: await Promise.all(
+      stories.map(async ({ label, story }) => ({ label, href: await storyPath(story) })),
+    ),
+  })),
+);
 ---
 
 <header>
@@ -15,19 +24,16 @@ const current = Astro.url.pathname.replace(/\.html$/, '');
     }
   </nav>
 
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-label="Все места">
+    <span aria-hidden="true">···</span>
+  </button>
+
   <nav class="panel" id="places-menu" aria-label="Все места" hidden>
     <ul>
       {
-        regions.map(({ name, stories }) => (
+        regions.map(({ region, stories }) => (
           <li>
-            <p class="region">
-              {name.map((line, index) => (
-                <>
-                  {index > 0 && <br />}
-                  {line}
-                </>
-              ))}
-            </p>
+            <p class="region">{region}</p>
             <ul class="stories">
               {stories.map(({ href, label }) => (
                 <li>
@@ -42,10 +48,6 @@ const current = Astro.url.pathname.replace(/\.html$/, '');
       }
     </ul>
   </nav>
-
-  <button class="toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-label="Все места">
-    <span aria-hidden="true">···</span>
-  </button>
 </header>
 
 <style>
@@ -123,8 +125,9 @@ const current = Astro.url.pathname.replace(/\.html$/, '');
     margin-bottom: calc(13 * var(--u));
   }
   .region {
-    color: #838383;
+    color: var(--sage);
     font: calc(12 * var(--u)) / 1 var(--sans);
+    white-space: pre-line;
   }
   .stories {
     color: var(--lilac);

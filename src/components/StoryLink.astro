@@ -1,0 +1,13 @@
+---
+/** Link to a story from a list. Opens in a new tab, so a playing song does not stop. */
+import type { HTMLAttributes } from 'astro/types';
+import { storyPath } from '../lib/collections';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href' | 'target'> {
+  story: { id: string };
+}
+
+const { story, ...rest } = Astro.props;
+---
+
+<a href={await storyPath(story)} target="_blank" {...rest}><slot /></a>

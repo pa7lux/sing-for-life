@@ -1,0 +1,32 @@
+---
+/** The name of the almanac across the full width; the words appear one after another. */
+import { site } from '../lib/site';
+
+const words = site.name.split(' ');
+---
+
+<span class="wordmark">
+  {words.map((word, index) => <span data-reveal style={`--reveal-time: 1s; --reveal-delay: ${1 + index * 0.75}s`}>{word}</span>)}
+</span>
+
+<style>
+  .wordmark {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: calc(30 * var(--u));
+    line-height: 1;
+  }
+  .wordmark span:last-child {
+    text-align: right;
+  }
+  @media (min-width: 480px) {
+    .wordmark {
+      font-size: calc(50 * var(--u));
+    }
+  }
+  @media (min-width: 640px) {
+    .wordmark {
+      font-size: calc(60 * var(--u));
+    }
+  }
+</style>

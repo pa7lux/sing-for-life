@@ -3,14 +3,23 @@ import { Image } from 'astro:assets';
 import first from '../assets/home/dsc04642.jpg';
 import second from '../assets/home/dsc04677.jpg';
 import third from '../assets/home/dsc04638.jpg';
+import share from '../assets/share/home.jpg';
 import ThemeButton from '../components/ThemeButton.astro';
+import Wordmark from '../components/Wordmark.astro';
 import Base from '../layouts/Base.astro';
 import { site } from '../lib/site';
 
 const photos = [first, second, third];
 ---
 
-<Base title={site.name} description={site.description} share={first} footer={false}>
+<Base
+  title={site.name}
+  description={site.description}
+  shareTitle="Альманах «Песни её стороны»"
+  shareDescription="К себе — через голос"
+  share={share}
+  footer={false}
+>
   <ThemeButton />
   <section class="cover">
     <div class="photos">
@@ -28,17 +37,13 @@ const photos = [first, second, third];
       }
     </div>
 
-    <h1 aria-label={site.name}>
-      <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1s">Песни</span>
-      <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1.75s">её</span>
-      <span data-reveal style="--reveal-time: 1s; --reveal-delay: 2.5s">стороны</span>
-    </h1>
+    <h1 aria-label={site.name}><Wordmark /></h1>
 
     <p class="tagline" data-reveal style="--reveal-time: 1s; --reveal-delay: 4s">
       Истории женщин, для которых песня – способ быть
     </p>
 
-    <a class="about" href="/about" data-reveal style="--reveal-time: 1s; --reveal-delay: 5s">⭢ О ПРОЕКТЕ</a>
+    <a class="about" href="/about" target="_blank" data-reveal style="--reveal-time: 1s; --reveal-delay: 5s">⭢ О ПРОЕКТЕ</a>
   </section>
 </Base>
 
@@ -116,14 +121,7 @@ const photos = [first, second, third];
     top: 45%;
     right: calc(9 * var(--u));
     left: calc(9 * var(--u));
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    font-size: calc(30 * var(--u));
-    line-height: 1;
     translate: 0 -50%;
-  }
-  h1 span:last-child {
-    text-align: right;
   }
   .tagline {
     bottom: calc(194 * var(--u));
@@ -144,13 +142,12 @@ const photos = [first, second, third];
   }
   @media (hover: hover) {
     .about:hover {
-      background: rgb(243 239 255 / 0.15);
+      background: color-mix(in srgb, currentColor 15%, transparent);
     }
   }
   @media (min-width: 480px) {
     h1 {
       top: 49%;
-      font-size: calc(50 * var(--u));
     }
     .tagline {
       bottom: calc(53 * var(--u));
@@ -166,9 +163,6 @@ const photos = [first, second, third];
     }
   }
   @media (min-width: 640px) {
-    h1 {
-      font-size: calc(60 * var(--u));
-    }
     .tagline {
       bottom: calc(100 * var(--u));
       left: calc(356 * var(--u));

@@ -3,9 +3,11 @@
 interface Props {
   id: string;
 }
+
+const target = `note-${Astro.props.id}`;
 ---
 
-<a class="note-link" role="button" href={`#note-${Astro.props.id}`} data-tooltip={`note-${Astro.props.id}`} aria-expanded="false"><slot /></a>
+<a class="note-link" role="button" href={`#${target}`} data-tooltip={target} data-hover aria-describedby={target} aria-expanded="false"><slot /></a>
 
 <style>
   .note-link {

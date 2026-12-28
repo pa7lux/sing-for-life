@@ -1,15 +1,22 @@
 ---
 /** Texts, photos and place names scattered over a tall canvas. Positions live in content/collage.yaml. */
-import { getImage, Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import first from '../../assets/about/port-1.png';
 import second from '../../assets/about/port-2.png';
 import { getOrdered } from '../../lib/collections';
+import { zoomUrl } from '../../lib/images';
+import type { Placement } from '../../lib/placement';
+import { site } from '../../lib/site';
+import Lightbox from '../Lightbox.astro';
 import Placed from '../Placed.astro';
+import Wordmark from '../Wordmark.astro';
 
-const items = (await getOrdered('collage')).map(({ data }) => data);
+/** Screen readers and the Tab key get the text first, then photos, then place names. */
+const readingOrder = ['text', 'photo', 'label'];
+const items = (await getOrdered('collage'))
+  .map(({ data }) => data)
+  .sort((a, b) => readingOrder.indexOf(a.kind) - readingOrder.indexOf(b.kind));
 
-const fullSize = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(2000, src.width) })).src;
 const reveal = (delay: number) => `--reveal-time: ${delay > 1 ? 2 : 0.5}s; --reveal-delay: ${delay}s`;
 const paragraphs = (text: string) => text.split('\n\n');
 
@@ -19,15 +26,11 @@ const signature = {
   '640': [206, 2930, 240],
   '480': [126, 2922, 240],
   '320': [9, 4228, 220],
-};
+} satisfies Placement;
 ---
 
 <section class="collage">
-  <h1 aria-label="Песни её стороны">
-    <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1s">Песни</span>
-    <span data-reveal style="--reveal-time: 1s; --reveal-delay: 1.75s">её</span>
-    <span data-reveal style="--reveal-time: 1s; --reveal-delay: 2.5s">стороны</span>
-  </h1>
+  <h1><a href="/" aria-label={site.name}><Wordmark /></a></h1>
   {
     await Promise.all(
       items.map(async (item) => {
@@ -41,7 +44,7 @@ const signature = {
           );
         if (item.kind === 'label')
           return (
-            <Placed as="p" at={item.at} class="label" data-reveal>
+            <Placed as="p" at={item.at} class="label">
               <span data-reveal style={reveal(item.delay)}>
                 ● {item.text}
               </span>
@@ -54,7 +57,7 @@ const signature = {
             at={item.at}
             class="photo"
             aria-label={`Увеличить: ${item.alt || 'фотография экспедиции'}`}
-            data-zoom={await fullSize(item.photo)}
+            data-zoom={await zoomUrl(item.photo)}
             data-scroll={item.drift && `drift:${item.drift}`}
           >
             <span class="photo-inner" data-reveal={item.delay && ''} style={item.delay && reveal(item.delay)}>
@@ -72,9 +75,7 @@ const signature = {
   </Placed>
 </section>
 
-<dialog class="lightbox" aria-label="Фотография">
-  <form method="dialog"><button aria-label="Закрыть"><img alt="" /></button></form>
-</dialog>
+<Lightbox />
 
 <style>
   .collage {
@@ -87,14 +88,7 @@ const signature = {
     top: calc(253 * var(--u));
     right: calc(9 * var(--u));
     left: calc(9 * var(--u));
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    font-size: calc(30 * var(--u));
-    line-height: 1;
     translate: 0 -50%;
-  }
-  h1 span:last-child {
-    text-align: right;
   }
   .text {
     font-size: calc(15 * var(--u));
@@ -141,30 +135,12 @@ const signature = {
     margin-right: calc(6 * var(--u));
   }
 
-  .lightbox {
-    max-width: none;
-    max-height: none;
-    margin: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-  .lightbox::backdrop {
-    background: rgb(0 0 0 / 0.6);
-  }
-  .lightbox img {
-    max-width: min(1000px, 90vw);
-    max-height: 90vh;
-    cursor: zoom-out;
-  }
-
   @media (min-width: 480px) {
     .collage {
       height: calc(3000 * var(--u));
     }
     h1 {
       top: calc(244 * var(--u));
-      font-size: calc(50 * var(--u));
     }
     .signature {
       font-size: calc(15 * var(--u));
@@ -173,7 +149,6 @@ const signature = {
   @media (min-width: 640px) {
     h1 {
       top: calc(247 * var(--u));
-      font-size: calc(60 * var(--u));
     }
   }
   @media (min-width: 960px) {
@@ -190,7 +165,3 @@ const signature = {
     }
   }
 </style>
-
-<script>
-  import '../../scripts/lightbox';
-</script>

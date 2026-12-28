@@ -6,14 +6,16 @@ interface Props {
   track: string;
   title: string;
   note?: string;
+  /** After this song the next one on the page does not start by itself. */
+  stop?: boolean;
 }
 
-const { track, title, note } = Astro.props;
+const { track, title, note, stop } = Astro.props;
 ---
 
 <Block as="section" kind="song">
   <div class="card">
-    <PlayButton track={track} label={title.replaceAll('\n', ', ')} />
+    <PlayButton track={track} label={title.replaceAll('\n', ', ')} stop={stop} />
     <p class="title">{title}</p>
     {note && <p class="note">{note}</p>}
   </div>

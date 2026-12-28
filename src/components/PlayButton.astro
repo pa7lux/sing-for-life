@@ -7,9 +7,11 @@ interface Props {
   label: string;
   variant?: 'outline' | 'solid' | 'bare';
   size?: 'normal' | 'small';
+  /** Silence after this track instead of the next one on the page. */
+  stop?: boolean;
 }
 
-const { track, label, variant = 'outline', size = 'normal' } = Astro.props;
+const { track, label, variant = 'outline', size = 'normal', stop = false } = Astro.props;
 const entry = await getEntry('tracks', track);
 if (!entry) throw new Error(`Нет записи «${track}» в tracks.yaml`);
 ---
@@ -18,6 +20,7 @@ if (!entry) throw new Error(`Нет записи «${track}» в tracks.yaml`);
   type="button"
   class:list={['play', variant, size]}
   data-track={entry.data.src}
+  data-stop={stop || undefined}
   aria-pressed="false"
   aria-label={`Слушать: ${label}`}
 >

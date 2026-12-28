@@ -55,7 +55,7 @@ if (items.length > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   /** An effect starts when the element's own place, without the shift, reaches the bottom of the screen. */
   const measure = () => {
-    unit = innerWidth / (innerWidth >= 1200 ? 1200 : 960);
+    unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u'));
     for (const item of items) {
       Object.assign(item.element.style, { translate: '', scale: '', opacity: '' });
     }

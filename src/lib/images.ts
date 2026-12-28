@@ -1,17 +1,19 @@
 import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,png,svg}', {
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/stories/**/*.{jpg,png}', {
   eager: true,
 });
 
-/** Finds an image by its path inside src/assets and stops the build when it is missing. */
-export function asset(path: string): ImageMetadata {
-  const file = files[`/src/assets/${path}`];
-  if (!file) throw new Error(`Нет картинки src/assets/${path}`);
+/** Photo from the folder of a story. Stops the build when it is missing. */
+export function storyImage(story: string | undefined, name: string): ImageMetadata {
+  const path = `src/assets/stories/${story}/${name}`;
+  const file = files[`/${path}`];
+  if (!file) throw new Error(`Нет картинки ${path}`);
   return file.default;
 }
 
-/** Image from the folder of the story that is being rendered. */
-export function storyImage(story: string | undefined, name: string): ImageMetadata {
-  return asset(`stories/${story}/${name}`);
+/** Address of the large copy that the lightbox shows. */
+export async function zoomUrl(src: ImageMetadata): Promise<string> {
+  return (await getImage({ src, width: Math.min(2000, src.width) })).src;
 }

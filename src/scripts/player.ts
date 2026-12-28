@@ -1,7 +1,7 @@
 /**
  * One <audio> for the whole page. Every play button only names its track:
  * <button data-track="https://…">. Starting a track stops the previous one,
- * and when a track ends the next button on the page starts.
+ * and when a track ends the next button on the page starts, unless the button has data-stop.
  */
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-track]')];
 
@@ -27,7 +27,8 @@ if (buttons.length > 0) {
   audio.addEventListener('play', () => current && setState(current, true));
   audio.addEventListener('pause', () => current && setState(current, false));
   audio.addEventListener('ended', () => {
-    const next = current && buttons[buttons.indexOf(current) + 1];
+    if (!current || 'stop' in current.dataset) return;
+    const next = buttons[buttons.indexOf(current) + 1];
     if (next) play(next);
   });
 

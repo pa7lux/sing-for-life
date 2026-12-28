@@ -1,0 +1,11 @@
+---
+/** Links inside the texts of stories: other sites open in a new tab. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href } = Astro.props;
+const external = /^https?:/.test(String(href));
+---
+
+<a {...Astro.props} target={external ? '_blank' : undefined}><slot /></a>

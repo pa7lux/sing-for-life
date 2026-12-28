@@ -1,9 +1,10 @@
 /**
  * Explanations in the corner of the screen (a bottom sheet on phones).
- * With a mouse they open on hover and close when it leaves; a click keeps them open.
+ * A click opens them and keeps them open until a click elsewhere or on the explanation itself.
+ * Elements with data-hover also open while the mouse is over them.
  */
 const triggers = [...document.querySelectorAll<HTMLElement>('[data-tooltip]')];
-const canHover = matchMedia('(hover: hover) and (min-width: 641px)');
+const canHover = matchMedia('(hover: hover) and (min-width: 640px)');
 
 let opened: HTMLElement | undefined;
 let pinned = false;
@@ -33,8 +34,10 @@ for (const trigger of triggers) {
     event.preventDefault();
     trigger.click();
   });
-  trigger.addEventListener('pointerenter', () => canHover.matches && open(trigger));
-  trigger.addEventListener('pointerleave', () => canHover.matches && !pinned && close());
+  if ('hover' in trigger.dataset) {
+    trigger.addEventListener('pointerenter', () => canHover.matches && !pinned && open(trigger));
+    trigger.addEventListener('pointerleave', () => canHover.matches && !pinned && close());
+  }
   trigger.addEventListener('click', (event) => {
     event.preventDefault();
     if (opened === trigger && pinned) return close();
@@ -45,7 +48,9 @@ for (const trigger of triggers) {
 
 document.addEventListener('click', (event) => {
   const target = event.target as HTMLElement;
-  if (!target.closest('[data-tooltip], .tooltip')) close();
+  // releasing the mouse after selecting text is a click too
+  const selecting = target.closest('.tooltip') && !getSelection()?.isCollapsed;
+  if (!target.closest('[data-tooltip]') && !selecting) close();
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') close();

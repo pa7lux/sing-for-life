@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DuotoneFilter from '../components/DuotoneFilter.astro';
+import Lightbox from '../components/Lightbox.astro';
 import Tooltips from '../components/Tooltips.astro';
 import Caption from '../components/story/Caption.astro';
 import Credits from '../components/story/Credits.astro';
@@ -16,7 +17,9 @@ import Portrait from '../components/story/Portrait.astro';
 import PullQuote from '../components/story/PullQuote.astro';
 import Song from '../components/story/Song.astro';
 import Talk from '../components/story/Talk.astro';
+import TextLink from '../components/story/TextLink.astro';
 import Base from '../layouts/Base.astro';
+import { storyPath } from '../lib/collections';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
@@ -39,6 +42,7 @@ const components = {
   PullQuote,
   Song,
   Talk,
+  a: TextLink,
 };
 
 const notes = Object.entries(story.notes).map(([id, text]) => ({ id: `note-${id}`, text }));
@@ -48,22 +52,23 @@ const notes = Object.entries(story.notes).map(([id, text]) => ({ id: `note-${id}
   title={story.title}
   description={story.description}
   share={story.share ?? story.hero}
-  logoColor={story.interlude ? '#f3effd' : 'var(--bird)'}
+  logoColor={story.interlude ? 'var(--lilac)' : 'var(--bird)'}
   type="article"
 >
-  <article>
+  <article class:list={{ 'wide-interview': story.wideInterview }}>
     <Hero story={story} />
     <Content components={components} />
     <Credits {...story.credits} />
     {story.epilogue && <FilmStrip images={story.epilogue} />}
   </article>
   <NextStory
-    href={`/${story.next.story.id}`}
+    href={await storyPath(story.next.story)}
     label={story.next.label}
     image={story.next.image}
     focus={story.next.focus}
     brightness={story.next.brightness}
   />
   <DuotoneFilter />
-  <Tooltips items={notes} size={story.largeNotes ? 30 : 15} />
+  <Lightbox />
+  <Tooltips items={notes} fontSize={story.largeNotes ? 30 : 15} />
 </Base>

@@ -1,9 +1,10 @@
 ---
-import share from '../assets/voices/dsc02873.jpg';
+import share from '../assets/share/stories.jpg';
 import DuotoneFilter from '../components/DuotoneFilter.astro';
 import DuotoneImage from '../components/DuotoneImage.astro';
 import Placed from '../components/Placed.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import StoryLink from '../components/StoryLink.astro';
 import Base from '../layouts/Base.astro';
 import { getOrdered } from '../lib/collections';
 
@@ -36,12 +37,12 @@ const rows = Array.from({ length: Math.ceil(voices.length / PER_ROW) }, (_, row)
           <ul>
             {row.voices.map(({ data: voice }) => (
               <li data-reveal>
-                <a href={`/${voice.story.id}`}>
+                <StoryLink story={voice.story}>
                   <DuotoneImage class="portrait" src={voice.photo} alt="" size={194} />
                   <h2>{voice.name}</h2>
                   <p class="quote">{voice.quote}</p>
                   <p class="place">→ {voice.place}</p>
-                </a>
+                </StoryLink>
               </li>
             ))}
           </ul>

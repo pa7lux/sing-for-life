@@ -22,7 +22,12 @@ dialog.addEventListener('click', (event) => {
 
 for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   button.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(button.dataset.copy!);
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+    } catch {
+      status.textContent = 'Не получилось скопировать, выделите текст вручную';
+      return;
+    }
     status.textContent = `Скопировано: ${button.dataset.copy}`;
     button.toggleAttribute('data-copied', true);
     setTimeout(() => button.toggleAttribute('data-copied', false), 300);

@@ -1,9 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-
-/** Position of an element on the canvas for each breakpoint: [left, top, width] in design pixels. */
-const placement = z.record(z.string(), z.tuple([z.number(), z.number(), z.number()]));
+import { perBreakpoint, placement } from './lib/placement';
 
 const stories = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/stories' }),
@@ -11,7 +9,7 @@ const stories = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
-      heading: z.array(z.string()),
+      heading: z.string(),
       region: z.string(),
       season: z.string().optional(),
       coordinates: z.string(),
@@ -67,6 +65,21 @@ const voices = defineCollection({
     }),
 });
 
+/** A named link to a story. */
+const storyLink = z.object({ label: z.string(), story: reference('stories') });
+
+const menu = defineCollection({
+  loader: file('./src/content/menu.yaml'),
+  schema: z.object({ region: z.string(), stories: z.array(storyLink) }),
+});
+
+/** A point on the map leads either to one story or to a list of stories. */
+const point = z.object({ label: z.string(), track: reference('tracks'), at: placement });
+const pin = z.union([
+  point.extend({ story: reference('stories') }),
+  point.extend({ list: z.object({ at: placement, stories: z.array(storyLink) }) }),
+]);
+
 const places = defineCollection({
   loader: file('./src/content/places.yaml'),
   schema: ({ image }) =>
@@ -74,20 +87,12 @@ const places = defineCollection({
       name: z.string(),
       expedition: z.string(),
       season: z.string(),
-      height: z.record(z.string(), z.number()),
+      /** Every width has its own height here, in design pixels. */
+      height: perBreakpoint(z.number()).required(),
       photo: image(),
       map: image(),
       mapAt: placement,
-      pins: z.array(
-        z.object({
-          label: z.string(),
-          story: reference('stories').optional(),
-          stories: z.array(z.object({ label: z.string(), story: reference('stories') })).optional(),
-          listAt: placement.optional(),
-          track: reference('tracks'),
-          at: placement,
-        }),
-      ),
+      pins: z.array(pin),
     }),
 });
 
@@ -130,4 +135,4 @@ const collage = defineCollection({
     ]),
 });
 
-export const collections = { stories, tracks, songs, voices, drawings, places, collage, press };
+export const collections = { stories, tracks, songs, voices, drawings, menu, places, collage, press };

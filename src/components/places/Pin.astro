@@ -3,27 +3,30 @@
 import type { CollectionEntry } from 'astro:content';
 import Placed from '../Placed.astro';
 import PlayButton from '../PlayButton.astro';
+import StoryLink from '../StoryLink.astro';
 
 type Props = CollectionEntry<'places'>['data']['pins'][number];
 
-const { label, story, stories, listAt, track, at } = Astro.props;
+const { label, track, at } = Astro.props;
+const story = 'story' in Astro.props && Astro.props.story;
+const list = 'list' in Astro.props && Astro.props.list;
 ---
 
 <Placed at={at} class="pin">
   <PlayButton track={track.id} label={label} variant="solid" />
-  {story && <a href={`/${story.id}`}>{label}</a>}
+  {story && <StoryLink story={story}>{label}</StoryLink>}
 </Placed>
 
 {
-  stories && listAt && (
+  list && (
     <details name="pin-stories">
       <Placed as="summary" at={at} class="pin">
         <span>{label}</span>
       </Placed>
-      <Placed as="ul" at={listAt} class="list">
-        {stories.map((item) => (
+      <Placed as="ul" at={list.at} class="list">
+        {list.stories.map((item) => (
           <li>
-            <a href={`/${item.story.id}`}>{item.label}</a>
+            <StoryLink story={item.story}>{item.label}</StoryLink>
           </li>
         ))}
       </Placed>
@@ -41,7 +44,7 @@ const { label, story, stories, listAt, track, at } = Astro.props;
     color: var(--lilac);
     font: calc(12 * var(--u)) / 1.2 var(--sans);
   }
-  .pin a,
+  .pin :global(a),
   .pin span {
     max-width: calc(108 * var(--u));
     padding-block: 6px;
@@ -65,7 +68,7 @@ const { label, story, stories, listAt, track, at } = Astro.props;
     font-size: calc(12 * var(--u));
     line-height: calc(23 * var(--u));
   }
-  .list a {
+  .list :global(a) {
     display: block;
   }
   @media (min-width: 769px) {
@@ -77,7 +80,8 @@ const { label, story, stories, listAt, track, at } = Astro.props;
     }
   }
   @media (hover: hover) {
-    a:hover,
+    .pin :global(a:hover),
+    .list :global(a:hover),
     summary:hover {
       text-decoration: underline;
       text-underline-offset: 0.2em;

@@ -2,14 +2,19 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import gramatika from '../assets/fonts/gramatika-regular.woff2?url';
+import panama from '../assets/fonts/panama-regular.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Logo from '../components/Logo.astro';
-import { site } from '../lib/site';
+import { pagePath, site } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  /** Texts for link previews, when they differ from the page's own. */
+  shareTitle?: string;
+  shareDescription?: string;
   /** Picture for link previews in messengers and social networks. */
   share: ImageMetadata;
   logoColor?: string;
@@ -21,6 +26,8 @@ interface Props {
 const {
   title,
   description,
+  shareTitle = title,
+  shareDescription = description,
   share,
   logoColor,
   footer = true,
@@ -29,8 +36,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title === site.name ? `«${site.name}»` : `${title} | ${site.name}`;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
-const canonical = new URL(path, Astro.site).href;
+const canonical = new URL(pagePath(Astro.url), Astro.site).href;
 const preview = await getImage({ src: share, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 ---
 
@@ -46,15 +52,15 @@ const preview = await getImage({ src: share, width: 1200, height: 630, fit: 'cov
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(preview.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f3efff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/panama-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/gramatika-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={panama} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={gramatika} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>

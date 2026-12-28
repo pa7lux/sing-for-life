@@ -1,0 +1,45 @@
+# Боковое меню: истории по регионам. story: имя файла из src/content/stories.
+
+- id: menu-1
+  region: "Владимирская\nобласть"
+  stories:
+    - { label: Суздаль, story: suzdal }
+    - { label: Крапивье, story: krapivie }
+    - { label: Борисовское, story: borisovskoe }
+    - { label: Боголюбово, story: bogolyubovo }
+
+- id: menu-2
+  region: "Ивановская\nобласть"
+  stories:
+    - { label: Южа, story: uzha }
+
+- id: menu-3
+  region: "Московская\nобласть"
+  stories:
+    - { label: Павловский Посад, story: posad }
+
+- id: menu-4
+  region: "Пермский\nкрай"
+  stories:
+    - { label: Архангельское, story: arkhangelskoe }
+    - { label: Кудымкар, story: kudimkar }
+    - { label: Хохловка, story: khokhlovka }
+    - { label: Бершеть, story: bershet }
+
+- id: menu-5
+  region: "Пермь"
+  stories:
+    - { label: Даша, story: perm_dasha }
+    - { label: Игорь, story: perm_noskov }
+    - { label: Марина, story: perm_marina }
+    - { label: Медуница, story: medunitsa }
+    - { label: Ольга, story: perm_olga }
+
+- id: menu-6
+  region: "Республика\nКарелия"
+  stories:
+    - { label: Петрозаводск, story: petrozavodsk }
+    - { label: Видлица, story: vidlitsa }
+    - { label: Калевала, story: kalevala }
+    - { label: Юшкозеро, story: yushkozero }
+    - { label: Шёлтозеро, story: sholtozero }
