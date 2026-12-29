@@ -16,7 +16,7 @@ const image = storyImage(Astro.params.story, src);
 
 <Block as="figure" kind="photo">
   <Image
-    class:list={['photo', { small }]}
+    class:list={['picture', { small }]}
     src={image}
     alt={alt}
     style={`--ratio:${(image.width / image.height).toFixed(4)}`}
@@ -27,7 +27,7 @@ const image = storyImage(Astro.params.story, src);
 
 <style>
   /* The size is known before the file loads, so the text below never jumps. */
-  .photo {
+  .picture {
     --max-width: 100%;
     --max-height: calc(225 * var(--u));
     width: min(var(--max-width), var(--max-height) * var(--ratio));
@@ -38,18 +38,18 @@ const image = storyImage(Astro.params.story, src);
     --max-width: calc(165 * var(--u));
   }
   @media (min-width: 480px) {
-    .photo {
+    .picture {
       --max-width: 100%;
       --max-height: calc(346 * var(--u));
     }
   }
   @media (min-width: 960px) {
-    .photo {
+    .picture {
       --max-height: calc(465 * var(--u));
     }
   }
   @media (min-width: 1200px) {
-    .photo {
+    .picture {
       --max-height: calc(441 * var(--u));
     }
   }

@@ -31,6 +31,10 @@ const { speaker } = Astro.props;
     .talk-grid {
       grid-template-columns: calc(160 * var(--u)) 1fr;
     }
+    /* long names break into two lines instead of touching the text */
+    h2 {
+      padding-right: calc(10 * var(--u));
+    }
     :global(.wide-interview) .talk-grid {
       grid-template-columns: calc(77 * var(--u)) calc(300 * var(--u));
     }

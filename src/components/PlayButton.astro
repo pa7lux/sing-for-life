@@ -35,8 +35,8 @@ if (!entry) throw new Error(`Нет записи «${track}» в tracks.yaml`);
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
     border: 1px solid transparent;
     border-radius: 50%;
     color: var(--forest);
@@ -57,11 +57,11 @@ if (!entry) throw new Error(`Нет записи «${track}» в tracks.yaml`);
     color: var(--lilac);
   }
   svg {
-    width: 18px;
+    width: 41%;
     fill: currentColor;
   }
   .icon-play {
-    translate: 3px 0;
+    translate: 7% 0;
   }
   .icon-pause,
   [data-playing] .icon-play {
@@ -72,15 +72,15 @@ if (!entry) throw new Error(`Нет записи «${track}» в tracks.yaml`);
   }
   @media (min-width: 769px) {
     .play {
-      width: 40px;
-      height: 40px;
-    }
-    svg {
-      width: 16px;
+      width: calc(40 * var(--u));
+      height: calc(40 * var(--u));
     }
   }
   .small {
     width: calc(30 * var(--u));
     height: calc(30 * var(--u));
+  }
+  .small svg {
+    width: 58%;
   }
 </style>
