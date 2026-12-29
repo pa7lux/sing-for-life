@@ -36,7 +36,7 @@ const team = [
     position: relative;
     top: calc(12 * var(--u));
     margin-inline: calc(10 * var(--u));
-    padding-block: calc(16 * var(--u)) calc(40 * var(--u));
+    padding-block: calc(16 * var(--u)) calc(3 * var(--u));
     border-top: 1px solid var(--forest);
     font-size: calc(12 * var(--u));
     line-height: calc(14 * var(--u));
@@ -52,11 +52,11 @@ const team = [
     section {
       font-size: calc(15 * var(--u));
       line-height: calc(18 * var(--u));
+      padding-bottom: calc(40 * var(--u));
     }
-  }
-  @media (min-width: 640px) {
-    section {
-      margin-inline: calc(90 * var(--u));
+    h2 {
+      font-size: calc(15 * var(--u));
+      line-height: calc(18 * var(--u));
     }
   }
   @media (min-width: 960px) {
@@ -64,12 +64,14 @@ const team = [
       top: calc(30 * var(--u));
       display: grid;
       grid-template-columns: calc(235 * var(--u)) 1fr;
-      row-gap: calc(35 * var(--u));
+      row-gap: calc(53 * var(--u));
       margin-inline: calc(167 * var(--u));
-      padding-block: calc(30 * var(--u)) calc(80 * var(--u));
+      padding-block: calc(30 * var(--u)) calc(124 * var(--u));
     }
     h2 {
       max-width: calc(171 * var(--u));
+      font-size: calc(12 * var(--u));
+      line-height: calc(14 * var(--u));
     }
     h2,
     ul {
@@ -79,6 +81,8 @@ const team = [
   @media (min-width: 1200px) {
     section {
       grid-template-columns: calc(296 * var(--u)) 1fr;
+      row-gap: calc(36 * var(--u));
+      padding-bottom: calc(87 * var(--u));
       margin-inline: calc(207 * var(--u));
     }
   }

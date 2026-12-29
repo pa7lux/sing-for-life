@@ -17,7 +17,7 @@ const articles = await getOrdered('press');
               <span>{article.date}</span>
               <span>{article.outlet}</span>
             </p>
-            <h3 class:list={{ long: article.title.length > 24 }}>{article.title}</h3>
+            <h3>{article.title}</h3>
           </a>
         </li>
       ))
@@ -27,7 +27,7 @@ const articles = await getOrdered('press');
 
 <style>
   section {
-    padding: calc(20 * var(--u)) calc(10 * var(--u)) calc(60 * var(--u));
+    padding: calc(20 * var(--u)) calc(10 * var(--u)) calc(154 * var(--u));
     background: var(--forest);
     color: var(--lilac);
   }
@@ -37,33 +37,43 @@ const articles = await getOrdered('press');
   }
   ul {
     display: grid;
-    gap: calc(32 * var(--u)) calc(20 * var(--u));
-    margin-top: calc(47 * var(--u));
+    gap: calc(22 * var(--u)) calc(20 * var(--u));
+    margin-top: calc(58 * var(--u));
+  }
+  li:nth-child(3n + 4) {
+    margin-top: calc(90 * var(--u));
   }
   a {
+    position: relative;
     display: grid;
     grid-template-columns: calc(95 * var(--u)) 1fr;
-    grid-template-rows: auto 1fr;
     column-gap: calc(20 * var(--u));
+    align-items: start;
   }
   img {
-    grid-row: 1 / 3;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
   }
+  /* the date stands a little above the photo, the title is centred next to it */
   .source {
+    position: absolute;
+    top: calc(-9 * var(--u));
+    left: calc(115 * var(--u));
     display: flex;
     gap: calc(14 * var(--u));
-    padding-block: calc(3 * var(--u)) calc(10 * var(--u));
-    font: calc(8 * var(--u)) / 1.2 var(--sans);
+    font: calc(8 * var(--u)) / 1 var(--sans);
   }
   .source span:first-child {
-    min-width: calc(40 * var(--u));
+    min-width: calc(41 * var(--u));
   }
   h3 {
-    max-width: calc(251 * var(--u));
+    display: grid;
+    align-content: center;
+    width: calc(191 * var(--u));
+    min-height: calc(77 * var(--u));
+    margin-top: calc(23 * var(--u));
     font-size: calc(18 * var(--u));
     line-height: 1;
   }
@@ -76,7 +86,14 @@ const articles = await getOrdered('press');
   }
   @media (min-width: 480px) {
     section {
-      padding-top: calc(26 * var(--u));
+      padding-block: calc(26 * var(--u)) calc(60 * var(--u));
+    }
+    ul {
+      row-gap: calc(28 * var(--u));
+      margin-top: calc(47 * var(--u));
+    }
+    li:nth-child(3n + 4) {
+      margin-top: 0;
     }
     h2 {
       font-size: calc(48 * var(--u));
@@ -85,17 +102,37 @@ const articles = await getOrdered('press');
   @media (min-width: 640px) {
     ul {
       grid-template-columns: 1fr 1fr;
+      column-gap: calc(8 * var(--u));
     }
   }
   @media (min-width: 960px) {
+    section {
+      padding-bottom: calc(20 * var(--u));
+    }
     ul {
       grid-template-columns: repeat(3, 1fr);
-      gap: calc(75 * var(--u)) calc(23 * var(--u));
-      margin-top: calc(60 * var(--u));
+      row-gap: calc(100 * var(--u));
+      margin-top: calc(114 * var(--u));
     }
   }
   @media (min-width: 1200px) {
-    h3:not(.long) {
+    section {
+      padding-bottom: calc(40 * var(--u));
+    }
+    ul {
+      grid-template-columns: calc(373 * var(--u)) calc(415 * var(--u)) 1fr;
+      gap: calc(105 * var(--u)) calc(20 * var(--u));
+      margin-top: calc(92 * var(--u));
+    }
+    a {
+      column-gap: calc(25 * var(--u));
+    }
+    .source {
+      left: calc(120 * var(--u));
+    }
+    h3 {
+      width: calc(255 * var(--u));
+      margin-top: calc(18 * var(--u));
       font-size: calc(24 * var(--u));
     }
   }

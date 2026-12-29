@@ -120,6 +120,8 @@ const collage = defineCollection({
       z.object({
         kind: z.literal('text'),
         text: z.string(),
+        /** The first line starts further to the right. */
+        indent: z.boolean().default(true),
         at: placement,
         drift: z.number(),
       }),

@@ -2,16 +2,10 @@
 /** Music of the project, in the corner next to the menu. */
 import PlayButton from './PlayButton.astro';
 import { site } from '../lib/site';
-
-interface Props {
-  variant?: 'solid' | 'bare';
-}
-
-const { variant = 'solid' } = Astro.props;
 ---
 
 <div class="theme">
-  <PlayButton track={site.themeTrack} label="музыка альманаха" variant={variant} size="small" />
+  <PlayButton track={site.themeTrack} label="музыка альманаха" variant="solid" size="small" />
 </div>
 
 <style>

@@ -3,7 +3,7 @@
  *   "zoom"          the picture grows by 10% over 1000 px of scrolling
  *   "fade"          appears over 300 px
  *   "bird"          appears over 150 px, then rises by 20
- *   "drift:-372"    moves by that many design pixels over 1000 px
+ *   "drift:-372"    moves by that many design pixels over 1000 px; "drift:-372:800" does it over 800
  *   "pan"           a wide strip slides sideways until it reaches the top of the screen
  * Distances are design pixels and scale with the window like the layout does.
  * On phones and tablets everything simply stands still.
@@ -12,7 +12,7 @@ type Effect = (element: HTMLElement, distance: number, unit: number) => void;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
-const effects: Record<string, (value: number) => Effect> = {
+const effects: Record<string, (value: number, length?: number) => Effect> = {
   zoom: () => (element, distance, unit) => {
     element.style.scale = String(1 + 0.1 * clamp(distance / (1000 * unit)));
   },
@@ -23,8 +23,8 @@ const effects: Record<string, (value: number) => Effect> = {
     element.style.opacity = String(clamp(distance / (150 * unit)));
     element.style.translate = `0 ${-20 * unit * clamp((distance - 150 * unit) / (300 * unit))}px`;
   },
-  drift: (offset) => (element, distance, unit) => {
-    element.style.translate = `0 ${offset * unit * clamp(distance / (1000 * unit))}px`;
+  drift: (offset, length = 1000) => (element, distance, unit) => {
+    element.style.translate = `0 ${offset * unit * clamp(distance / (length * unit))}px`;
   },
   pan: () => (element, distance) => {
     const frame = element.parentElement!;
@@ -35,8 +35,8 @@ const effects: Record<string, (value: number) => Effect> = {
 
 const wideScreen = matchMedia('(min-width: 980px)');
 const items = [...document.querySelectorAll<HTMLElement>('[data-scroll]')].map((element) => {
-  const [name = '', value = '0'] = element.dataset.scroll!.split(':');
-  return { element, apply: effects[name]!(Number(value)), start: 0 };
+  const [name = '', value = '0', length] = element.dataset.scroll!.split(':');
+  return { element, apply: effects[name]!(Number(value), length ? Number(length) : undefined), start: 0 };
 });
 
 if (items.length > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

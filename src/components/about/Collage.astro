@@ -36,7 +36,7 @@ const signature = {
       items.map(async (item) => {
         if (item.kind === 'text')
           return (
-            <Placed at={item.at} class="text prose" data-scroll={`drift:${item.drift}`}>
+            <Placed at={item.at} class:list={['text', 'prose', { indent: item.indent }]} data-scroll={`drift:${item.drift}`}>
               {paragraphs(item.text).map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
@@ -68,7 +68,7 @@ const signature = {
       }),
     )
   }
-  <Placed as="p" at={signature} class="signature" data-scroll="drift:-372">
+  <Placed as="p" at={signature} class="signature" data-scroll="drift:-372:800">
     <Image src={second} alt="" width={75} height={75} />
     <Image src={first} alt="" width={75} height={75} />
     Саша Гефен, Русина Лекух
@@ -94,7 +94,7 @@ const signature = {
     font-size: calc(15 * var(--u));
     line-height: calc(18 * var(--u));
   }
-  .text p:first-child {
+  .indent p:first-child {
     text-indent: calc(100 * var(--u));
   }
   .label {

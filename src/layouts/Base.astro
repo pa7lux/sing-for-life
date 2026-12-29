@@ -18,6 +18,8 @@ interface Props {
   /** Picture for link previews in messengers and social networks. */
   share: ImageMetadata;
   logoColor?: string;
+  /** false: the logo scrolls away with the page instead of staying over the content. */
+  logoFixed?: boolean;
   footer?: boolean;
   noindex?: boolean;
   type?: 'website' | 'article';
@@ -30,6 +32,7 @@ const {
   shareDescription = description,
   share,
   logoColor,
+  logoFixed = true,
   footer = true,
   noindex = false,
   type = 'website',
@@ -76,7 +79,7 @@ const preview = await getImage({ src: share, width: Math.min(1200, share.width),
   <body>
     <a class="skip-link" href="#content">Перейти к содержанию</a>
     <Header />
-    {logoColor && <Logo color={logoColor} />}
+    {logoColor && <Logo color={logoColor} fixed={logoFixed} />}
     <main id="content"><slot /></main>
     {footer && <Footer />}
     <script>
