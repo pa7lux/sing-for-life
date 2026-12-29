@@ -52,13 +52,15 @@ const notes = Object.entries(story.notes).map(([id, text]) => ({ id: `note-${id}
   description={story.description}
   share={story.share ?? story.hero}
   logoColor={story.interlude ? 'var(--lilac)' : 'var(--bird)'}
+  logoFixed={story.logoFixed}
   type="article"
 >
   <article class:list={{ 'wide-interview': story.wideInterview }}>
     <Hero story={story} />
     <Content components={components} />
+    {story.epilogue && story.epilogueFirst && <FilmStrip images={story.epilogue} />}
     <Credits {...story.credits} />
-    {story.epilogue && <FilmStrip images={story.epilogue} />}
+    {story.epilogue && !story.epilogueFirst && <FilmStrip images={story.epilogue} />}
   </article>
   <NextStory {...story.next} />
   <DuotoneFilter />

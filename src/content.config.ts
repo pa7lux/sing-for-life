@@ -20,8 +20,12 @@ const stories = defineCollection({
       interlude: z.boolean().default(false),
       /** Interview text takes the full column when there are no names on the left. */
       wideInterview: z.boolean().default(false),
-      /** Photos in the sliding row after the credits. */
+      /** false: the logo scrolls away with the page instead of staying in the corner. */
+      logoFixed: z.boolean().default(true),
+      /** Photos in the sliding row at the end of the story. */
       epilogue: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+      /** The row stands before the credits instead of after them. */
+      epilogueFirst: z.boolean().default(false),
       credits: z.object({ text: z.array(z.string()), photo: z.array(z.string()) }),
       next: z.object({
         story: reference('stories'),

@@ -38,21 +38,26 @@ const list = 'list' in Astro.props && Astro.props.list;
   .pin {
     z-index: 3;
     display: flex;
-    gap: 7px;
+    --button: 44;
+    --gap: 11;
+    gap: calc(var(--gap) * var(--u));
     align-items: center;
-    height: 44px;
+    height: calc(var(--button) * var(--u));
     color: var(--lilac);
     font: calc(12 * var(--u)) / 1.2 var(--sans);
   }
   .pin a,
   .pin span {
-    max-width: calc(108 * var(--u));
+    flex-shrink: 0;
+    width: max-content;
+    /* one line, unless the label would leave the screen */
+    max-width: calc(100vw - (var(--x) + var(--button) + var(--gap) + 6) * var(--u));
     padding-block: 6px;
   }
   /* the summary shares the place of the play button, so it starts right after it */
   summary.pin {
     width: auto;
-    margin-left: 51px;
+    margin-left: calc((var(--button) + var(--gap)) * var(--u));
     list-style: none;
     cursor: pointer;
   }
@@ -71,12 +76,24 @@ const list = 'list' in Astro.props && Astro.props.list;
   .list a {
     display: block;
   }
+  @media (min-width: 480px) {
+    .pin {
+      --gap: 7;
+    }
+  }
+  @media (min-width: 640px) {
+    .pin {
+      --gap: 10;
+    }
+  }
   @media (min-width: 769px) {
     .pin {
-      height: 40px;
+      --button: 40;
     }
-    summary.pin {
-      margin-left: 47px;
+  }
+  @media (min-width: 960px) {
+    .pin {
+      --gap: 7;
     }
   }
   @media (hover: hover) {
